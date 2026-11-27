@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>HaveStack Technologies | Enterprise software for institutions</title>
-<meta name="description" content="HaveStack Technologies builds and maintains enterprise resource planning, learning platforms, public facing systems, integrations, databases and AI services for institutions in Bangladesh." />
+<title>HaveStack Technologies | Custom software, AI-native</title>
+<meta name="description" content="HaveStack Technologies builds websites and custom software for any business: websites and web apps, ERP, LMS, CRM, e-commerce, admin panels, business automation and AI-native systems. Dhaka, Bangladesh." />
 <link rel="icon" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/favicon.png" />
 <meta name="color-scheme" content="dark" />
@@ -15,8 +15,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="HaveStack Technologies" />
 <meta property="og:url" content="https://havestack.tech/" />
-<meta property="og:title" content="HaveStack Technologies | Enterprise software for institutions" />
-<meta property="og:description" content="Build your ideas. Enterprise systems built, integrated and maintained for institutions in Bangladesh." />
+<meta property="og:title" content="HaveStack Technologies | Custom software, AI-native" />
+<meta property="og:description" content="Build your ideas. Custom software for businesses in any industry, built in Dhaka." />
 <meta property="og:image" content="https://havestack.tech/assets/og-card.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -28,8 +28,8 @@
   "@context":"https://schema.org","@type":"Organization",
   "name":"HaveStack Technologies","url":"https://havestack.tech/",
   "logo":"https://havestack.tech/assets/logo-mark.png",
-  "description":"HaveStack Technologies builds, integrates and maintains enterprise systems for institutions in Bangladesh.",
-  "email":"hello@havestack.tech",
+  "description":"HaveStack Technologies builds custom software for businesses in any industry, AI-native from the start.",
+  "email":"havestack@gmail.com",
   "address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"}
 }
 </script>
@@ -165,6 +165,9 @@
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+.lenis.lenis-stopped{overflow:hidden}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scrollbar-color:var(--line) var(--bg-2)}
 body{
   background:var(--bg);color:var(--ink);font-family:var(--sans);
@@ -393,101 +396,236 @@ html.js .hero.lit .hero-copy > *{opacity:1;transform:none;transition:opacity 800
 html.js .hero.lit .hero-copy > *:nth-child(2){transition-delay:.10s}
 html.js .hero.lit .hero-copy > *:nth-child(3){transition-delay:.18s}
 
-/* capability strip directly beneath the film */
-.strip{background:var(--band-2);border-top:1px solid var(--band-line);color:var(--band-ink)}
-.strip-in{display:grid;grid-template-columns:repeat(5,1fr)}
-.strip a{
-  position:relative;
-  display:flex;align-items:center;gap:var(--space-2);padding:var(--space-4) var(--space-4);font-size:14.5px;font-weight:400;
-  border-right:1px solid var(--band-line);color:var(--band-ink);
-  transition:background var(--t-2) var(--ease),transform var(--t-1) var(--ease);
+/* ghost wordmark behind the statement; the scroll handler drifts it via --gx */
+.hero-ghost{
+  position:absolute;left:0;bottom:-.1em;z-index:1;pointer-events:none;
+  font-size:clamp(90px,21vw,360px);line-height:.8;font-weight:500;letter-spacing:-.06em;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.24);
+  transform:translateX(calc(3vw - var(--gx,0px)));
 }
-.strip a:last-child{border-right:0}
-/* The accent rule draws along the bottom edge in the direction of reading.
-   It is the same gesture the mandate cards and the delivery line already use,
-   and like the nav underline it marks a state rather than decorating: only one
-   is ever lit. Leaving is faster than arriving. */
-.strip a::after{
-  content:'';position:absolute;left:0;right:0;bottom:0;height:2px;
-  background:var(--red);
-  transform:scaleX(0);transform-origin:0 50%;
-  transition:transform 300ms var(--ease-in);
+
+/* ==========================================================================
+   HOW WE WORK  five cards that stack as you scroll. Each one sticks a little
+   lower than the last, so the edges of the earlier steps stay visible above
+   it, and the card underneath shrinks and dims as the next slides over it.
+   Each card carries an illustration of its step that plays once it arrives.
+   ========================================================================== */
+.flow-list{margin-top:clamp(40px,5vw,72px);display:grid;gap:clamp(20px,4vh,40px);padding-bottom:clamp(20px,6vh,60px)}
+.step{position:sticky;top:calc(84px + var(--k,0) * 14px)}
+.step-card{
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,72px);align-items:center;
+  min-height:min(66vh,580px);padding:clamp(24px,3.6vw,56px);
+  background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--line-3);
+  box-shadow:0 -30px 60px -24px rgba(0,0,0,.75),var(--lit);
+  transform-origin:50% 0;transform:scale(calc(1 - var(--cover,0) * .05));will-change:transform;
 }
-.strip .ic{
-  font-size:19px;color:var(--ink-3);
-  transition:color var(--t-2) var(--ease),transform var(--t-3) var(--ease-out);
-}
+.step-card::after{content:'';position:absolute;inset:0;z-index:3;background:#060607;opacity:calc(var(--cover,0) * .62);pointer-events:none}
+.step.on .step-card{border-top-color:var(--red)}
+.step-n{display:block;font-size:clamp(64px,8vw,132px);line-height:.85;font-weight:500;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--ink-3);font-variant-numeric:tabular-nums;transition:-webkit-text-stroke-color var(--t-3) var(--ease)}
+.step.on .step-n{-webkit-text-stroke-color:var(--red)}
+.step h3{margin-top:clamp(18px,2.4vw,32px);font-size:clamp(26px,2.8vw,42px);font-weight:400;letter-spacing:-.03em;line-height:1.08}
+.step p{margin-top:var(--space-4);font-size:clamp(15.5px,1.15vw,17px);line-height:1.6;color:var(--ink-2);max-width:40ch}
+.step-vis{position:relative;container-type:inline-size;min-width:0}
+/* each card's own photo: dim and grey at rest, lit and in colour on hover
+   (or, without a pointer, while the card is the active one) */
+.step-card{position:relative;overflow:hidden}
+.step-photo{position:absolute;inset:0;z-index:0;margin:0;pointer-events:none}
+.step-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.step-photo .g{filter:grayscale(1) brightness(.26) contrast(1.05)}
+.step-photo .c{filter:brightness(.66) saturate(.95);opacity:0;transform:scale(1.06);will-change:opacity,transform;
+  transition:opacity 1.1s cubic-bezier(.22,.7,.3,1),transform 2.2s cubic-bezier(.16,1,.3,1)}
+.step-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,12,.93) 0%,rgba(10,10,12,.72) 40%,rgba(10,10,12,.28) 100%)}
+.step-say,.step-vis{position:relative;z-index:1}
 @media (hover:hover) and (pointer:fine){
-  .strip a:hover{background:rgba(255,255,255,.035)}
-  .strip a:hover::after{transform:scaleX(1);transition:transform 520ms var(--ease-out)}
-  /* the mark travels the same way the rule does */
-  .strip a:hover .ic{color:var(--band-ink);transform:translateX(2px)}
+  .step-card:hover .step-photo .c{opacity:1;transform:scale(1)}
+  .step-card:hover .step-n{-webkit-text-stroke-color:var(--red)}
 }
-/* keyboard gets the same signal, not just a ring */
-.strip a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
-.strip a:focus-visible::after{transform:scaleX(1)}
-.strip a:focus-visible .ic{color:var(--band-ink)}
-.strip a:active{transform:translateY(1px);background:rgba(255,255,255,.018)}
+@media (hover:none),(pointer:coarse){
+  .step.on .step-photo .c{opacity:.9;transform:scale(1)}
+}
+
+/* the illustrations. Everything is sized in cqw, so a drawing is the same
+   composition at any width; .seen plays it once and leaves it finished. */
+.v{position:relative;width:100%;aspect-ratio:4/3}
+.vp{position:absolute;background:#18181D;border:1px solid #31313A;padding:4.4cqw;display:flex;flex-direction:column;gap:2.6cqw}
+.vl{font-size:max(2.6cqw,10px);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.vt{font-size:max(4.2cqw,13px);letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.vk{display:block;height:1.3cqw;background:#3C3C45;width:var(--w,70%);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.16,1,.3,1) calc(.35s + var(--j,0) * 110ms)}
+.vk.r{background:var(--red)}
+.seen .vk{transform:none}
+.vtag{align-self:flex-start;font-size:max(2.4cqw,10px);letter-spacing:.1em;text-transform:uppercase;padding:1cqw 2cqw;border:1px solid var(--red);color:var(--red-text);opacity:0;transform:translateY(40%);transition:opacity .5s var(--ease) var(--d,1.3s),transform .7s var(--ease-out) var(--d,1.3s)}
+.seen .vtag{opacity:1;transform:none}
+.vrow{display:flex;align-items:center;gap:2.4cqw}
+.vsq{width:3.6cqw;height:3.6cqw;border:1px solid #45454E;flex:0 0 auto;transition:background .4s var(--ease) var(--d,0s),border-color .4s var(--ease) var(--d,0s)}
+.seen .vsq.fill{background:var(--red);border-color:var(--red)}
+
+/* 1 meeting: a calendar fills in and one slot is booked */
+.v-meet .cal{left:0;top:0;width:74%;height:80%}
+.v-meet .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1.3cqw;flex:1;align-content:start}
+.v-meet .grid i{aspect-ratio:1;border:1px solid #34343C;opacity:0;transform:scale(.5);transition:opacity .4s var(--ease) calc(.2s + var(--j,0) * 22ms),transform .5s var(--ease-out) calc(.2s + var(--j,0) * 22ms)}
+.v-meet .grid i.r{background:var(--red);border-color:var(--red)}
+.seen .v-meet .grid i{opacity:1;transform:none}
+.v-meet .grid i.r{position:relative}
+.v-meet .grid i.r::after{content:'';position:absolute;inset:-1px;border:1px solid var(--red);opacity:0}
+.seen .v-meet .grid i.r::after{animation:slot 2.6s cubic-bezier(.16,1,.3,1) 1.4s infinite}
+@keyframes slot{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.9)}}
+.v-meet .who{right:0;bottom:0;width:52%;flex-direction:row;align-items:center;gap:2cqw;padding:3.4cqw 4cqw}
+.v-meet .who b{font-weight:400;font-size:max(2.8cqw,10px);color:var(--ink-2);white-space:nowrap}
+.v-meet .line{flex:1;height:1px;background:#3C3C45;position:relative}
+.v-meet .line::after{content:'';position:absolute;top:-.8cqw;left:0;width:1.6cqw;height:1.6cqw;background:var(--red);opacity:0}
+.seen .v-meet .line::after{animation:run2 2.4s linear 1.4s infinite}
+@keyframes run2{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 1.6cqw);opacity:0}}
+
+/* 2 PAR: a report fans out of a stack of pages and writes itself */
+.v-par .vp{left:18%;top:2%;width:58%;height:94%;transition:transform 1s var(--ease-out)}
+.v-par .p3{transform:none;opacity:.55}
+.v-par .p2{transform:none;opacity:.8}
+.seen .v-par .p3{transform:translate(-22%,4%) rotate(-9deg)}
+.seen .v-par .p2{transform:translate(-11%,2%) rotate(-4.5deg)}
+.v-par .bars{display:flex;align-items:flex-end;gap:1.8cqw;height:14cqw;margin-top:auto}
+.v-par .bars i{flex:1;height:var(--h);background:#3C3C45;transform:scaleY(0);transform-origin:50% 100%;transition:transform .8s var(--ease-out) calc(.9s + var(--j,0) * 90ms)}
+.v-par .bars i.r{background:var(--red)}
+.seen .v-par .bars i{transform:none}
+.v-par .lens{position:absolute;right:6%;bottom:8%;width:20cqw;aspect-ratio:1;border:.7cqw solid var(--red);border-radius:50%;opacity:0;transform:translate(20%,20%) scale(.7);transition:opacity .5s var(--ease) 1.2s,transform .9s var(--ease-out) 1.2s}
+.v-par .lens::after{content:'';position:absolute;right:-6cqw;bottom:-3cqw;width:7cqw;height:.7cqw;background:var(--red);transform:rotate(45deg);transform-origin:0 50%}
+.seen .v-par .lens{opacity:1;transform:none}
+
+/* 3 documents sent: scope, timeline and cost fan out, then approval lands */
+.v-docs .vp{top:6%;width:40%;height:84%;left:30%;transition:transform 1s var(--ease-out) var(--d,0s)}
+.seen .v-docs .d1{transform:translateX(-70%) rotate(-7deg)}
+.seen .v-docs .d3{transform:translateX(70%) rotate(7deg)}
+.v-docs .stamp{position:absolute;left:50%;top:50%;z-index:3;padding:1.6cqw 3.4cqw;border:.6cqw solid var(--red);color:var(--red);background:rgba(12,12,15,.82);font-size:max(5.4cqw,15px);font-weight:500;letter-spacing:.14em;
+  opacity:0;transform:translate(-50%,-50%) rotate(-12deg) scale(1.9);transition:opacity .35s var(--ease) 1.6s,transform .7s cubic-bezier(.34,1.3,.64,1) 1.6s}
+.seen .v-docs .stamp{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}
+
+/* 4 second meeting: both sides sign */
+.v-agree .vp{left:12%;top:2%;width:76%;height:96%}
+.v-agree .sigs{display:grid;grid-template-columns:1fr 1fr;gap:5cqw;margin-top:auto}
+.v-agree .sig svg{display:block;width:100%;height:9cqw}
+.v-agree .sig path{fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s var(--ease) var(--d,.8s)}
+.seen .v-agree .sig path{stroke-dashoffset:0}
+.v-agree .sig hr{border:0;border-top:1px solid #4A4A53;margin:.6cqw 0 1.4cqw}
+.v-agree .ok{position:absolute;right:-3%;top:-4%;width:11cqw;aspect-ratio:1;background:var(--red);display:grid;place-items:center;opacity:0;transform:scale(.4) rotate(-20deg);transition:opacity .3s var(--ease) 2.6s,transform .6s var(--ease-out) 2.6s}
+.v-agree .ok svg{width:55%;fill:none;stroke:var(--on-red);stroke-width:3}
+.seen .v-agree .ok{opacity:1;transform:none}
+
+/* 5 execution: the checklist runs and the system goes live */
+.v-build .vp{inset:0 0 8% 0;padding:0}
+.v-build .bar{display:flex;align-items:center;gap:1.2cqw;padding:2cqw 3cqw;border-bottom:1px solid #2A2A31}
+.v-build .bar i{width:1.6cqw;height:1.6cqw;background:#33333B}
+.v-build .bar i:first-child{background:var(--red)}
+.v-build .body{display:grid;grid-template-columns:1fr 1.15fr;gap:4cqw;padding:4.4cqw;flex:1}
+.v-build .list{display:flex;flex-direction:column;gap:2.8cqw}
+.v-build .list .vrow b{font-weight:400;font-size:max(3.2cqw,11px);color:var(--ink-2)}
+.v-build .meter{display:flex;flex-direction:column;gap:2.6cqw}
+.v-build .track{height:2cqw;background:#2A2A31;position:relative;overflow:hidden}
+.v-build .track::after{content:'';position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform 2.4s var(--ease) .5s}
+.seen .v-build .track::after{transform:none}
+
+@media (max-width:1023px){
+  .step{top:calc(74px + var(--k,0) * 10px)}
+  .step-card{grid-template-columns:minmax(0,1fr);min-height:0;gap:var(--space-5)}
+  .step-vis{order:-1;max-width:520px;width:100%}
+  .step-photo::after{background:linear-gradient(to bottom,rgba(10,10,12,.5) 0%,rgba(10,10,12,.9) 62%)}
+  .step-n{font-size:clamp(52px,14vw,84px)}
+}
 @media (prefers-reduced-motion:reduce){
-  .strip a::after{transition:none}
-  .strip a:hover::after,.strip a:focus-visible::after{transition:none}
-  .strip a:hover .ic{transform:none}
+  .step{position:relative;top:auto}
+  .step-card{transform:none}
+  .step-card::after{display:none}
 }
 
 /* ==========================================================================
-   MANDATE
+   WHAT WE BUILD  "watch it get built"
+   Pinned on wide screens: the list of services on the left, and on the right
+   a screen in perspective that assembles the product being read about. Its
+   pieces fly in from scattered positions and settle at different depths, so
+   the screen has real parallax as it turns with the scroll and the pointer.
+   Narrow screens and reduced motion get the same pieces without the pin.
    ========================================================================== */
-.cond-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:var(--gap-head);background:var(--line);border:1px solid var(--line)}
-.cond{position:relative;background:var(--bg);padding:var(--space-5) var(--space-5) var(--space-6);transition:background var(--t-3) var(--ease)}
-.cond::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--t-4) var(--ease-out)}
-@media (hover:hover) and (pointer:fine){
-  .cond:hover{background:var(--surface)}
-  .cond:hover .ic{color:var(--ink-2)}
-  .cond:hover::before{transform:scaleX(1)}
-}
-.cond .ic{font-size:22px;color:var(--ink-3);margin-bottom:var(--space-6);transition:color var(--t-2) var(--ease)}
-.cond h3{margin-bottom:var(--space-2)}
-.cond p{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
-/* one rule, not a box. A border plus a fill plus a heavier left edge was three
-   separation devices around a single paragraph. */
-.priority{
-  margin-top:var(--space-7);display:flex;gap:var(--space-4);align-items:flex-start;
-  border-left:1px solid var(--line-3);padding:var(--space-1) 0 var(--space-1) var(--space-5);
-}
-.priority .ic{font-size:19px;color:var(--ink-3);margin-top:3px}
-.priority p{font-size:14.5px;line-height:1.55;color:var(--ink-2);max-width:78ch}
+.svx-sect{padding-block:0}
+.svx{position:relative;height:calc(100vh + var(--n,8) * 62vh)}
+.svx-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden;padding-top:66px}
+.svx-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,80px);align-items:center;width:100%}
+.svx-copy .lead{max-width:40ch}
 
-/* ==========================================================================
-   CAPABILITIES  tabs
-   ========================================================================== */
-.tabs{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:0;margin-top:var(--gap-head);border:1px solid var(--line);box-shadow:var(--lit)}
-.tablist{display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--bg-2)}
-.tab{
-  display:flex;align-items:center;gap:var(--space-2);width:100%;text-align:left;cursor:pointer;
-  background:transparent;border:0;border-bottom:1px solid var(--line);
-  padding:var(--space-4) var(--space-4);font-size:15px;font-weight:400;color:var(--ink-2);
-  transition:background var(--t-2) var(--ease),color var(--t-2) var(--ease)}
-.tab:last-child{border-bottom:0}
-.tab .ic{font-size:18px;color:var(--ink-3);transition:color var(--t-2) var(--ease)}
-@media (hover:hover) and (pointer:fine){ .tab:hover{color:var(--ink)} }
-.tab[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:500;box-shadow:inset 2px 0 0 var(--red)}
-.tab[aria-selected="true"] .ic{color:var(--red)}
-.tab:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-.panel[hidden]{display:none}
-.panel{background:var(--surface)}
-html.js .panel:not([hidden]){animation:pin .4s var(--ease-out) both}
-@keyframes pin{from{opacity:0}to{opacity:1}}
-.panel-media{aspect-ratio:21/8;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg-2)}
-.panel-media img{
-  width:100%;height:100%;object-fit:cover;
-  /* pulled most of the way to neutral so a warm photograph does not sit in a
-     palette that is cool everywhere else */
-  filter:saturate(.24) contrast(1.05) brightness(.66);
+.svc-list{margin-top:clamp(20px,3vh,36px);border-top:1px solid var(--line)}
+.svc{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--space-3);padding:clamp(8px,1.4vh,14px) 0 clamp(8px,1.4vh,14px) var(--space-3);border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink-3)}
+.svc::before{content:'';position:absolute;left:0;top:-1px;bottom:-1px;width:2px;background:var(--red);transform:scaleY(0);transform-origin:50% 0;transition:transform var(--t-4) var(--ease-out)}
+.svc-n{font-size:12px;letter-spacing:.14em;padding-top:.5em;font-variant-numeric:tabular-nums;transition:color var(--t-3) var(--ease)}
+.svc h3{font-size:clamp(17px,1.5vw,23px);font-weight:400;letter-spacing:-.022em;line-height:1.2;color:var(--ink-3);transition:color var(--t-3) var(--ease)}
+.svc-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease-out)}
+.svc-more > div{overflow:hidden}
+.svc p{margin-top:var(--space-2);font-size:15px;line-height:1.55;color:var(--ink-2);max-width:44ch}
+.svc.is-on::before{transform:scaleY(1)}
+.svc.is-on h3{color:var(--ink)}
+.svc.is-on .svc-n{color:var(--red)}
+.svc.is-on .svc-more{grid-template-rows:1fr}
+@media (hover:hover) and (pointer:fine){ .svc:hover h3{color:var(--ink-2)} .svc.is-on:hover h3{color:var(--ink)} }
+.svc:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.tags{display:flex;flex-wrap:wrap;gap:var(--space-1);margin-top:var(--space-3);padding-bottom:var(--space-2)}
+.tag{border:1px solid var(--line);border-radius:var(--r);padding:var(--space-1) var(--space-3);font-size:13px;color:var(--ink-2)}
+
+/* the stage: one photo per service; the next one wipes up over the last,
+   settles from a slow zoom, and drifts with the scroll. The name sits on it. */
+.svx-stage{position:relative;perspective:1600px}
+.svx-ghost{position:absolute;right:-3%;top:-17%;z-index:0;pointer-events:none}
+.svx-ghost span{display:block;font-size:clamp(120px,15vw,260px);line-height:1;font-weight:500;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(241,241,244,.16);font-variant-numeric:tabular-nums}
+.rig{position:relative;z-index:1;transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-6deg));transition:transform .8s var(--ease-out);box-shadow:0 50px 110px -30px rgba(0,0,0,.85)}
+.pics{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0C0C0F;border:1px solid var(--line-3)}
+.pics::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to top,rgba(5,5,6,.92) 0%,rgba(5,5,6,.4) 36%,transparent 62%)}
+.pic{position:absolute;inset:0;margin:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.15s var(--ease-out)}
+.pic.was{clip-path:inset(0);z-index:1;transition:none}
+.pic.on{clip-path:inset(0);z-index:2}
+.pic img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;filter:saturate(.8) contrast(1.05) brightness(.82);transform:scale(1.14);transition:transform 1.8s var(--ease-out)}
+.pic.on img{transform:translateY(calc((var(--loc,.5) - .5) * -5%)) scale(1.02)}
+.pic-cap{position:absolute;left:5%;right:5%;bottom:7%;z-index:4;display:flex;align-items:baseline;gap:var(--space-4)}
+.pic-cap span{font-size:12px;letter-spacing:.14em;color:var(--red-text);font-variant-numeric:tabular-nums}
+.pic-cap b{font-size:clamp(24px,2.6vw,42px);font-weight:400;letter-spacing:-.03em;line-height:1.05;color:#fff;text-wrap:balance}
+.pic-cap.swap b,.pic-cap.swap span{animation:capIn .9s var(--ease-out) both}
+.pic-cap.swap b{animation-delay:.12s}
+@keyframes capIn{from{opacity:0;transform:translateY(40%)}}
+.pic-bar{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:4;background:rgba(255,255,255,.14)}
+.pic-bar i{display:block;height:100%;background:var(--red);transform:scaleX(var(--loc,0));transform-origin:0 50%}
+.svx-cap{position:relative;z-index:2;display:flex;justify-content:space-between;margin-top:clamp(24px,3vw,40px);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.svx-cap b{font-weight:400;color:var(--ink-2)}
+.svc-pic{display:none}
+.svx-dots{display:none}
+
+/* phones and tablets: no pin; the services are a swipeable row of cards,
+   each with its own photo */
+@media (max-width:1023px){
+  .svx{height:auto}
+  .svx-pin{position:relative;height:auto;overflow:visible;padding-top:var(--pad);padding-bottom:var(--pad);display:block}
+  .svx-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .svx-copy{min-width:0}
+  .svx-stage{display:none}
+  .svc-list{position:relative;display:flex;gap:var(--space-3);overflow-x:auto;scroll-snap-type:x mandatory;border-top:0;margin:var(--space-6) calc(-1 * var(--gut)) 0;padding:0 var(--gut) var(--space-2);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .svc-list::-webkit-scrollbar{display:none}
+  .svc{flex:0 0 min(84%,400px);scroll-snap-align:center;display:block;border:1px solid var(--line);padding:0 0 var(--space-5);background:var(--bg-2)}
+  .svc::before{left:0;right:0;top:-1px;bottom:auto;width:auto;height:2px;z-index:2;transform:scaleX(0);transform-origin:0 50%}
+  .svc.is-on::before{transform:scaleX(1)}
+  .svc-pic{display:block;position:relative;margin:0 0 var(--space-4);aspect-ratio:4/3;overflow:hidden;background:#0C0C0F}
+  .svc-pic img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(1.05) brightness(.84);transform:scale(1.08);transition:transform 1.2s var(--ease-out)}
+  .svc.is-on .svc-pic img{transform:none}
+  .svc-n{display:block;padding:0 var(--space-5) var(--space-2)}
+  .svc > div{padding:0 var(--space-5)}
+  .svc h3{font-size:clamp(20px,5vw,24px)}
+  .svc .svc-more{grid-template-rows:1fr}
+  .svx-dots{display:flex;justify-content:center;gap:var(--space-2);margin-top:var(--space-5)}
+  .svx-dots button{width:22px;height:22px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer}
+  .svx-dots button::before{content:'';width:7px;height:7px;background:var(--line-3);transition:background var(--t-2) var(--ease),transform var(--t-3) var(--ease-out)}
+  .svx-dots button[aria-current="true"]::before{background:var(--red);transform:scale(1.4)}
+  .svx-dots button:focus-visible{outline:2px solid currentColor}
 }
-.panel-body{padding:clamp(20px,2.2vw,30px)}
-.panel-body p{margin-top:var(--space-2);color:var(--ink-2);max-width:60ch;font-size:15.5px}
-.tags{display:flex;flex-wrap:wrap;gap:var(--space-1);margin-top:var(--space-4)}
-.tag{border:1px solid var(--line);border-radius:var(--r);padding:var(--space-1) var(--space-3);font-size:13.5px;color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){
+  .svx{height:auto}
+  .svx-pin{position:relative;height:auto;overflow:visible;padding-block:var(--pad)}
+  .svc .svc-more{grid-template-rows:1fr}
+  .rig{transform:none}
+  .pic,.pic img,.svc-pic img{transition:none}
+  .pic-cap.swap b,.pic-cap.swap span{animation:none}
+}
 
 /* ==========================================================================
    MAINTENANCE  what stays running after handover
@@ -542,6 +680,8 @@ html.js .panel:not([hidden]){animation:pin .4s var(--ease-out) both}
 .op:first-child{padding-top:var(--space-1);border-top:0}
 .op-head{position:relative;display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-5)}
 .op .ic{font-size:20px;color:var(--ink-3);margin:0}
+.ops{counter-reset:op}
+.op-head::before{counter-increment:op;content:counter(op,decimal-leading-zero);font-size:12px;letter-spacing:.14em;color:var(--ink-3);min-width:26px}
 /* two columns of short lines beats one long column of them */
 .op-list{position:relative;columns:2;column-gap:var(--space-7)}
 .op li{
@@ -661,24 +801,20 @@ html.js .panel:not([hidden]){animation:pin .4s var(--ease-out) both}
   .sect-floor{height:clamp(180px,44vw,260px);filter:saturate(.30) brightness(.5) contrast(1.03)}
 }
 
-.idx{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:var(--space-8) clamp(40px,6vw,104px);
-  margin-top:clamp(38px,4.2vw,56px);
-  padding-top:var(--space-7);border-top:1px solid var(--line);
+/* large rows, one per product; the row lights on hover */
+.idx{margin-top:clamp(38px,4.2vw,56px);border-top:1px solid var(--line)}
+.idx-row{display:grid;grid-template-columns:minmax(0,36px) minmax(0,1fr);gap:var(--space-4);align-items:center;padding:var(--space-6) var(--space-3);border-bottom:1px solid var(--line);transition:background var(--t-3) var(--ease)}
+.idx-row .ic{font-size:22px;color:var(--ink-3);transition:color var(--t-2) var(--ease)}
+.idx-main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:var(--space-2) var(--space-6);align-items:baseline}
+.idx-main h3{font-size:clamp(22px,2.4vw,34px);font-weight:400;letter-spacing:-.03em;line-height:1.1}
+.idx-row p{font-size:14.5px;line-height:1.55;color:var(--ink-2);max-width:52ch}
+@media (hover:hover) and (pointer:fine){
+  .idx-row:hover{background:var(--surface)}
+  .idx-row:hover .ic{color:var(--red)}
 }
-/* Two columns, no rule under every entry. Five items in one column left the
-   right half of the page empty and put a hairline under each row, which is the
-   laziest way to separate a list; space does the separating here instead. The
-   grid takes any number of entries without the composition changing. */
-.idx-row{display:grid;grid-template-columns:minmax(0,28px) minmax(0,1fr);gap:var(--space-4);align-items:start}
-.idx-row .ic{font-size:20px;color:var(--ink-3);margin-top:var(--space-1);transition:color var(--t-2) var(--ease)}
-.idx-main h3{font-size:clamp(18px,1.5vw,21px);font-weight:500;letter-spacing:-.014em;line-height:1.28}
-.idx-row p{margin-top:var(--space-2);font-size:14.5px;line-height:1.55;color:var(--ink-2);max-width:52ch}
-/* once a product has a real link the row shows it instead of the state */
 .idx-link{
   display:inline-flex;align-items:center;gap:var(--space-2);
-  margin-top:var(--space-3);font-size:13px;font-weight:500;color:var(--ink-2);
+  font-size:13px;font-weight:500;color:var(--ink-2);
   padding-bottom:2px;box-shadow:inset 0 -1px 0 var(--line-3);
   transition:color var(--t-2) var(--ease),box-shadow var(--t-2) var(--ease);
 }
@@ -688,11 +824,7 @@ html.js .panel:not([hidden]){animation:pin .4s var(--ease-out) both}
   .idx-link:hover .ar{transform:translate(2px,-2px)}
 }
 .idx-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-/* an empty state that reads as deliberate rather than as a broken link */
-.idx-state{
-  display:inline-flex;align-items:center;gap:var(--space-2);
-  margin-top:var(--space-3);font-size:12.5px;letter-spacing:.02em;color:var(--ink-3);
-}
+.idx-state{display:inline-flex;align-items:center;gap:var(--space-2);font-size:12.5px;letter-spacing:.02em;color:var(--ink-3);white-space:nowrap}
 .idx-state::before{content:'';width:5px;height:5px;border:1px solid var(--line-3)}
 
 /* ==========================================================================
@@ -736,142 +868,84 @@ html.js .panel:not([hidden]){animation:pin .4s var(--ease-out) both}
 }
 
 /* ==========================================================================
-   SECTORS
+   ANY BUSINESS  one sentence the visitor can finish with their own business,
+   and a wall of the businesses it already covers, ending in an empty cell
+   for theirs
    ========================================================================== */
-.mosaic{display:grid;grid-template-columns:repeat(12,1fr);gap:1px;margin-top:var(--gap-head);background:var(--line);border:1px solid var(--line)}
-.scard{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--space-5);min-height:230px;color:#fff;background:var(--band)}
-.scard img{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  /* graded into the page rather than dropped on top of it. At .62 the frames
-     read as holes punched in a black page and the captions measured 1.5:1. */
-  filter:saturate(.30) contrast(1.06) brightness(.32);
-  transition:transform var(--t-5) var(--ease-out),filter var(--t-3) var(--ease);
-}
-@media (hover:hover) and (pointer:fine){
-  .mosaic .scard:hover img{transform:scale(1.04);filter:saturate(.34) contrast(1.08) brightness(.46)}
-}
-.scard-veil{
-  position:absolute;inset:0;
-  /* tinted to the page hue, weighted to the bottom third where the caption
-     actually sits. Measured: 12.9:1 on the title, 6.8:1 on the body. */
-  background:linear-gradient(to top,
-    rgba(8,7,11,.97) 0%, rgba(8,7,11,.93) 40%, rgba(8,7,11,.58) 74%, rgba(8,7,11,.36) 100%);
-}
-.scard > *{position:relative}
-.scard .kicker{color:#9A9A9E;margin-bottom:var(--space-2)}
-.scard h3{color:#fff}
-.scard p{margin-top:var(--space-2);font-size:14px;line-height:1.5;color:#D9D9DE;max-width:34ch}
-.sc-a{grid-column:span 6;min-height:300px}
-.sc-b{grid-column:span 6;min-height:300px}
-.sc-c,.sc-d,.sc-e,.sc-f{grid-column:span 3}
+.any-say{margin-top:clamp(40px,5vw,72px);font-size:clamp(34px,5.6vw,88px);line-height:1.06;font-weight:400;letter-spacing:-.04em;max-width:19ch}
+.any-red{color:var(--red);white-space:nowrap}
+/* the names run under the line, faded at both ends */
+.any-run{margin-top:var(--space-5);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.any-run-in{display:flex;width:max-content;animation:anyrun 46s linear infinite}
+.any-run span{display:flex;align-items:center;gap:.6em;padding-right:.6em;font-size:clamp(20px,2.2vw,30px);letter-spacing:-.02em;line-height:1.3;color:var(--ink-2);white-space:nowrap}
+.any-run span::after{content:'';width:.2em;height:.2em;background:var(--red)}
+@keyframes anyrun{to{transform:translateX(-50%)}}
+.any-act{display:flex;align-items:center;gap:var(--space-5);flex-wrap:wrap;margin-top:var(--space-7)}
+.any-hint{font-size:14.5px;color:var(--ink-3);max-width:40ch}
+.any-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:1px;margin-top:clamp(56px,7vw,104px);padding:1px}
+.any-wall > li{box-shadow:0 0 0 1px var(--line)}
+.any-cell{background:var(--bg);padding:var(--space-4);font-size:15px;line-height:1.35;color:var(--ink-2);transition:background var(--t-2) var(--ease),color var(--t-2) var(--ease)}
+@media (hover:hover) and (pointer:fine){ .any-cell:hover{background:var(--surface);color:var(--ink)} }
+.any-wall > li:last-child{grid-column:1 / -1}
+.any-yours{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);height:100%;background:var(--bg);padding:var(--space-5) var(--space-4);font-size:clamp(17px,1.5vw,20px);line-height:1.35;color:var(--red-text);box-shadow:inset 0 0 0 1px var(--red);transition:background var(--t-2) var(--ease),color var(--t-2) var(--ease)}
+.any-yours:hover{background:var(--red);color:var(--on-red)}
+.any-yours:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* ==========================================================================
-   DELIVERY
+   ORIGIN  the year it began, a few lines, the parent company, and the year
+   again as a giant outline behind it all
    ========================================================================== */
-.stages{
-  position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:0 clamp(18px,2.4vw,40px);margin-top:clamp(44px,5vw,64px);
+#clients{position:relative;overflow:hidden}
+.origin{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,104px);align-items:end}
+.origin .h2{font-size:clamp(38px,5.2vw,76px);line-height:1.02;letter-spacing:-.04em}
+.origin .lead{margin-top:var(--space-5);max-width:46ch}
+.origin-side{display:flex;flex-direction:column;gap:var(--space-6)}
+.origin-mark{height:clamp(46px,5vw,64px);width:auto;align-self:flex-start;filter:grayscale(1) brightness(0) invert(.86)}
+.origin-facts{border-top:1px solid var(--band-line)}
+.origin-facts div{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--band-line)}
+.origin-facts dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--band-ink-2)}
+.origin-facts dd{font-size:15.5px;color:var(--band-ink);text-align:right}
+.origin-year{position:absolute;right:-1vw;bottom:-.16em;z-index:0;pointer-events:none;font-size:clamp(140px,26vw,440px);line-height:1;font-weight:500;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(241,241,244,.09);font-variant-numeric:tabular-nums}
+@media (max-width:1023px){
+  .origin{grid-template-columns:minmax(0,1fr);align-items:start}
 }
-/* the rule is drawn once, and it draws itself in when the section arrives */
-.stages-rule{
-  position:absolute;left:0;right:0;top:var(--space-1);height:1px;background:var(--line);
-  transform:scaleX(0);transform-origin:0 50%;
-  transition:transform var(--t-5) var(--ease-out);
-}
-.stages.in .stages-rule{transform:scaleX(1)}
-.stage{
-  /* node, icon, title, body, output. 1fr on the body pins Output to the
-     bottom so all five land on one line. */
-  display:grid;grid-template-rows:auto auto auto 1fr auto;
-  padding:0 0 var(--space-1);
-}
-.stage-node{
-  width:11px;height:11px;border:1px solid var(--line-3);background:var(--bg);
-  margin-bottom:var(--space-6);
-  opacity:0;transform:scale(.4);
-  transition:opacity var(--t-3) var(--ease-out),transform var(--t-3) var(--ease-out);
-}
-.stages.in .stage-node{opacity:1;transform:none}
-.stages.in .stage:nth-child(3) .stage-node{transition-delay:80ms}
-.stages.in .stage:nth-child(4) .stage-node{transition-delay:160ms}
-.stages.in .stage:nth-child(5) .stage-node{transition-delay:240ms}
-.stages.in .stage:nth-child(6) .stage-node{transition-delay:320ms}
-.stage .ic{font-size:21px;color:var(--ink-3);margin-bottom:var(--space-4)}
-.stage p{margin-top:var(--space-2);font-size:14px;line-height:1.5;color:var(--ink-2);padding-right:var(--space-4)}
-.stage-out{
-  margin-top:var(--space-6);padding-top:var(--space-3);
-  border-top:1px solid var(--line-2);font-size:13px;color:var(--ink-3);
-}
-.stage-out b{display:block;color:var(--ink);font-weight:500;margin-top:2px;font-size:14px}
 
 /* ==========================================================================
-   STANDARDS
+   FAQ  native disclosure, so it works with no script at all
    ========================================================================== */
-.std-grid{margin-top:var(--gap-head);border-top:1px solid var(--line)}
-.std{
-  display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);
-  gap:var(--space-5) clamp(32px,5vw,88px);
-  padding:var(--space-7) 0;border-bottom:1px solid var(--line);
-}
-.std-head{display:flex;align-items:flex-start;gap:var(--space-3)}
-.std-head .ic{font-size:20px;color:var(--ink-3);margin-top:2px}
-.std-list{columns:2;column-gap:clamp(24px,3vw,56px)}
-.std li{
-  break-inside:avoid;position:relative;
-  padding:var(--space-2) 0 var(--space-2) var(--space-4);
-  font-size:14.5px;line-height:1.5;color:var(--ink-2);
-}
-.std li::before{content:'';position:absolute;left:0;top:.72em;width:6px;height:1px;background:var(--line-3)}
+.faq{margin-top:var(--gap-head);border-top:1px solid var(--line);max-width:980px}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:var(--space-5);padding:var(--space-5) 0;cursor:pointer;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.qa .h3{color:var(--ink-2);transition:color var(--t-2) var(--ease)}
+.qa[open] .h3{color:var(--ink)}
+.qa-x{position:relative;width:14px;height:14px;flex:0 0 auto}
+.qa-x::before,.qa-x::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform var(--t-3) var(--ease-out),background var(--t-2) var(--ease)}
+.qa-x::after{transform:rotate(90deg)}
+.qa[open] .qa-x::after{transform:rotate(0)}
+.qa[open] .qa-x::before{background:var(--red)}
+.qa p{padding:0 0 var(--space-5);color:var(--ink-2);max-width:68ch;font-size:15.5px}
+@media (hover:hover) and (pointer:fine){ .qa summary:hover .h3{color:var(--ink)} }
 
 /* ==========================================================================
-   GOVERNANCE  a record card rather than a paragraph beside a photograph
-   ========================================================================== */
-/* The outer box, the internal fills and the cell rules were three separation
-   strategies doing one job. One vertical rule is left, and the fact row runs
-   as a caption rather than as a fifth grid of equal cells. */
-.gov{margin-top:var(--gap-head)}
-.gov-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
-.gov-say{padding-right:clamp(0px,3vw,48px)}
-.gov-say p{margin-top:var(--space-4);font-size:15.5px;line-height:1.6;max-width:48ch}
-.gov-lineage{border-left:1px solid var(--band-line);padding-left:clamp(24px,3.4vw,52px)}
-.lin-title{color:var(--band-ink-2);margin-bottom:var(--space-5)}
-/* Three peers. The one filled mark says which organisation this site belongs
-   to; nothing connects them, because nothing does. */
-.lin{display:grid;grid-template-columns:auto 1fr;gap:var(--space-5) var(--space-4)}
-.lin-item{display:contents}
-.lin-dot{width:9px;height:9px;border:1px solid var(--band-ink-2);margin-top:var(--space-2)}
-.lin-body b{display:block;font-size:15.5px;font-weight:500}
-.lin-body span{font-size:13.5px;color:var(--band-ink-2)}
-.lin-item.is-self .lin-dot{background:var(--red);border-color:var(--red)}
-.gov-facts{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:var(--space-5);margin-top:clamp(40px,4.4vw,60px);
-  padding-top:var(--space-5);border-top:1px solid var(--band-line);
-}
-.gov-fact dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--band-ink-2)}
-.gov-fact dd{margin-top:var(--space-2);font-size:16px;font-weight:500}
-
-/* ==========================================================================
-   ENGAGEMENT  the page's one loud moment
-   The plane runs to the viewport edge rather than sitting inset inside the
-   container, which is the single deliberate container break on the page, and
-   it keeps the heading on the same left edge as every other section.
+   JOIN OUR TEAM  the closing plane: words and the button on the left, the
+   team on the right. The button's destination is set in the admin panel.
    ========================================================================== */
 .cta-sect{
   background:var(--surface);
   border-top:2px solid var(--red);
   box-shadow:var(--lit);
 }
-.cta-band{
-  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);
-  gap:clamp(32px,5vw,88px);align-items:end;
-  margin-top:var(--gap-head);
-}
-.cta-say p{margin-top:var(--space-5);font-size:15.5px;line-height:1.6;color:var(--ink-2);max-width:52ch}
-.cta-act{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-6)}
-.cta-steps{font-size:13.5px;color:var(--ink-3);line-height:1.5}
-.cta-steps li{position:relative;padding:var(--space-2) 0 var(--space-2) var(--space-4)}
-.cta-steps li::before{content:'';position:absolute;left:0;top:.85em;width:6px;height:1px;background:var(--line-3)}
+.join{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,88px);align-items:center}
+.join .h2{font-size:clamp(38px,5.2vw,76px);line-height:1.02;letter-spacing:-.04em}
+.join-say p{margin-top:var(--space-5);font-size:clamp(16px,1.25vw,18px);line-height:1.6;color:var(--ink-2);max-width:42ch}
+.join-act{margin-top:var(--space-7)}
+.join-media{margin:0;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
+.join-media img{width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.03) brightness(.92);transition:transform var(--t-5) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){ .join-media:hover img{transform:scale(1.03)} }
 
 /* ---- footer ---- */
 .foot{--red-text:#FF8792;background:var(--band);color:var(--band-ink-2);padding-block:clamp(44px,5vw,64px) 26px;border-top:1px solid var(--band-line)}
@@ -886,6 +960,10 @@ html.js .panel:not([hidden]){animation:pin .4s var(--ease-out) both}
 .foot-col a:focus-visible{outline:2px solid var(--band-ink);outline-offset:2px}
 .foot-bar{margin-top:clamp(34px,4vw,54px);padding-top:var(--space-4);border-top:1px solid var(--band-line);display:flex;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap}
 .foot-bar p{font-size:13.5px;color:#9A9AA2;max-width:none}
+/* giant wordmark, clipped at the baseline; the letters rise in one after another */
+.foot-mark{display:flex;overflow:hidden;margin-top:clamp(36px,5vw,64px);font-size:clamp(64px,17.6vw,300px);line-height:.8;font-weight:500;letter-spacing:-.065em;color:var(--surface);-webkit-text-stroke:1px var(--line);white-space:nowrap;user-select:none}
+.foot-mark span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease-out) calc(var(--i) * 45ms)}
+.foot-mark.in span,html:not(.js) .foot-mark span{transform:none}
 
 /* ---- reveal ---- */
 .rv{opacity:0;transform:translateY(14px);transition:opacity 560ms var(--ease),transform 560ms var(--ease-out)}
@@ -895,39 +973,18 @@ html:not(.js) .rv{opacity:1;transform:none}
 /* ==========================================================================
    RESPONSIVE
    ========================================================================== */
-@media (max-width:1180px){
-  .cond-grid,.stages{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stages{row-gap:var(--space-7)}
-  .stages-rule{display:none}
-  .stage{border-top:1px solid var(--line);padding-top:var(--space-5)}
-  .stage-node{display:none}
-  .gov-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 @media (max-width:1023px){
   .nav,.head-act .btn{display:none}
   .burger{display:grid}
-  .tabs{grid-template-columns:1fr}
-  .tablist{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
-  .tab{white-space:nowrap;border-bottom:0;border-right:1px solid var(--line)}
   .ops-wrap{grid-template-columns:1fr;gap:var(--space-7)}
   .ops-aside-in{position:static}
-  .gov-top{grid-template-columns:1fr}
-  .gov-say{padding-right:0}
-  .gov-lineage{border-left:0;padding-left:0;border-top:1px solid var(--band-line);padding-top:var(--space-6)}
-  .sc-a,.sc-b{grid-column:span 12;min-height:250px}
-  .sc-c,.sc-d,.sc-e,.sc-f{grid-column:span 6}
-  .strip-in{grid-template-columns:repeat(5,minmax(146px,1fr));overflow-x:auto}
-  .cta-band{grid-template-columns:1fr;gap:var(--space-7);align-items:start}
+  .join{grid-template-columns:1fr}
 }
 @media (max-width:719px){
-  .cond-grid,.stages{grid-template-columns:1fr}
-  .stages{row-gap:var(--space-6)}
-  .op-list,.std-list{columns:1}
-  .std{grid-template-columns:1fr;gap:var(--space-4)}
-    .sc-c,.sc-d,.sc-e,.sc-f{grid-column:span 12}
-  .gov-facts{grid-template-columns:1fr}
+  .op-list{columns:1}
+  .any-wall{grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot-grid{grid-template-columns:1fr}
-  .idx{grid-template-columns:1fr;gap:var(--space-7)}
+  .idx-main{grid-template-columns:1fr}
   .hero-tail{height:30svh}
 }
 @media (forced-colors:active){ :focus-visible{outline:3px solid Highlight;outline-offset:2px} }
@@ -948,10 +1005,8 @@ html:not(.js) .rv{opacity:1;transform:none}
   html.js .hero .hero-copy > *{opacity:1;transform:none}
   .hero-media video{display:none}
   .hero-tail{height:0}
-  .stages-rule{transform:none}
-  .stage-node{opacity:1;transform:none}
-  .mosaic .scard:hover img{transform:none}
-  .cond::before{display:none}
+  .foot-mark span{transform:none}
+  .any-run-in{animation:none}
 }
 @media print{
   :root{--bg:#fff;--bg-2:#fff;--surface:#fff;--ink:#000;--ink-2:#222;--ink-3:#444;--line:#bbb;--line-2:#ddd;--red:#000;--band:#fff;--band-ink:#000;--band-ink-2:#333;--band-line:#bbb;--pad:18px}
@@ -964,11 +1019,9 @@ html:not(.js) .rv{opacity:1;transform:none}
   .panel[hidden]{display:block !important}
   .tablist{display:none}
   .tabs{grid-template-columns:1fr}
-  .panel-media,.scard img,  .scard{color:#000;min-height:0 !important;border:1px solid #ccc}
-  .scard h3,.scard p,.scard .kicker{color:#000}
   .rv{opacity:1 !important;transform:none !important}
   body::after{display:none}
-  .cond,.op,.std,.stage,.scard,.panel,.mark{break-inside:avoid}
+  .step,.svc,.op,.qa,.any-cell,.mark{break-inside:avoid}
   a[href^="http"]::after{content:' (' attr(href) ')';font-size:8pt;color:#555}
 }
 </style>
@@ -1022,16 +1075,16 @@ html:not(.js) .rv{opacity:1;transform:none}
   <div class="wrap head-in">
     <a class="brand" href="#top" aria-label="HaveStack Technologies, back to top">
       <img src="assets/logo-mark-96.png" alt="" width="23" height="23" />
-      <span>HaveStack</span>
+      <span>HaveStack Technologies</span>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="#about">Mandate</a>
-      <a href="#services">Capabilities</a>
+      <a href="#about">How we work</a>
+      <a href="#services">Services</a>
       <a href="#maintenance">Maintenance</a>
       <a href="#products">Products</a>
       <a href="#work">Clients</a>
-      <a href="#sectors">Sectors</a>
-      <a href="#standards">Standards</a>
+      <a href="#sectors">Industries</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <div class="head-act">
       <button class="icon-btn burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu">
@@ -1047,139 +1100,176 @@ html:not(.js) .rv{opacity:1;transform:none}
 <!-- ============================ HERO ============================ -->
 <section class="hero">
   <div class="hero-media">
-    <!-- The complete film, all 36.9 seconds, re encoded from the supplied
-         master to 720p30 H.264 without audio: 3.3 MB. One format rather than
-         two, because a VP9 encode of this footage came out at 8.2 MB, so
-         offering WebM first would have made the download larger, not smaller.
-         H.264 plays in every current browser. The poster carries the first
-         paint and stands in wherever autoplay is refused. -->
+    <!-- The complete film, 720p30 H.264 without audio, 3.3 MB. The poster
+         carries the first paint and stands in wherever autoplay is refused. -->
     <video id="herovid" autoplay muted loop playsinline preload="auto"
            poster="assets/hero-poster.jpg" aria-hidden="true" tabindex="-1">
       <source src="assets/hero.mp4" type="video/mp4" />
     </video>
     <div class="hero-scrim"></div>
+    <div class="hero-ghost" aria-hidden="true">HAVESTACK</div>
   </div>
 
   <div class="hero-inner">
     <div class="wrap hero-copy">
       <h1 class="h1">Build your ideas</h1>
-      <p class="hero-sub">HaveStack builds, integrates and maintains the systems institutions depend on. Enterprise software from Dhaka.</p>
+      <p class="hero-sub">HaveStack Technologies builds websites and custom software for any business, in any industry. AI-native from the start, built in Dhaka.</p>
       <div class="hero-cta">
         <a class="btn" href="request.html"><span class="btn-face">Request a meeting <span class="ar" aria-hidden="true">&#8599;</span></span></a>
-        <a class="btn-ghost" href="#about">Read the mandate <span class="ar" aria-hidden="true">&#8595;</span></a>
+        <a class="btn-ghost" href="#about">See how we work <span class="ar" aria-hidden="true">&#8595;</span></a>
       </div>
     </div>
     <div class="hero-tail" aria-hidden="true"></div>
   </div>
 </section>
 
-<div class="strip">
-  <div class="wrap" style="padding-inline:0">
-    <div class="strip-in">
-      <a href="#services" data-go="erp"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-database"/></svg>Resource planning</a>
-      <a href="#services" data-go="learning"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-graduation-cap"/></svg>Learning</a>
-      <a href="#services" data-go="public"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-globe-hemisphere-west"/></svg>Public services</a>
-      <a href="#services" data-go="integration"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plugs-connected"/></svg>Integration</a>
-      <a href="#maintenance"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gauge"/></svg>Maintenance</a>
-    </div>
-  </div>
-</div>
-
-<!-- ============================ MANDATE ============================ -->
+<!-- ============================ HOW WE WORK ============================
+     Steps are rows in section_items under "about". A row's icon picks its
+     illustration (i-step-meet, -par, -docs, -agree or -build); the
+     illustrations live in the hidden pool below and are copied into place. -->
 <section class="sect" id="about">
   <div class="wrap">
-    <span class="kicker rv">Mandate</span>
-    <h2 class="h2 sect-head rv">How HaveStack takes on work.</h2>
-    <p class="lead sect-intro rv">Four conditions apply before an engagement opens.</p>
-
-    <div class="cond-grid">
-      <article class="cond rv">
-        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-buildings"/></svg>
-        <h3 class="h3">Business first</h3>
-        <p>Open to any organisation. Business and institutional engagements take priority.</p>
-      </article>
-      <article class="cond rv">
-        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-squares-four"/></svg>
-        <h3 class="h3">Systems, not brochure sites</h3>
-        <p>Operational software that holds records and enforces workflow.</p>
-      </article>
-      <article class="cond rv">
-        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-seal-check"/></svg>
-        <h3 class="h3">A named owner</h3>
-        <p>One person on the client side approves scope and signs acceptance.</p>
-      </article>
-      <article class="cond rv">
-        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-scales"/></svg>
-        <h3 class="h3">A defined budget</h3>
-        <p>Cost follows scope and is agreed in writing. No price list is published.</p>
-      </article>
-    </div>
-
-    <div class="priority rv">
-      <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-users-three"/></svg>
-      <p>HaveStack works with anyone who needs a system built properly. Business to business engagements are scheduled first, because they arrive with a named owner, a defined scope and a budget, which is what lets the practice commit to a delivery date.</p>
-    </div>
+    <span class="kicker rv">How we work</span>
+    <h2 class="h2 sect-head rv">From first meeting to delivery.</h2>
+    <p class="lead sect-intro rv">Five steps, the same for every project. Nothing is built until you have approved the documents.</p>
+    <ol class="flow-list" id="flow">
+      <li class="step" data-vis="meet">
+        <div class="step-card">
+          <figure class="step-photo"><img class="g" src="assets/step-meet.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" /><img class="c" src="assets/step-meet.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" /></figure>
+          <div class="step-say">
+            <span class="step-n">01</span>
+            <h3 class="h3">Introductory meeting</h3>
+            <p>We meet, listen and learn what your organisation does and what the system has to do.</p>
+          </div>
+          <div class="step-vis" aria-hidden="true"></div>
+        </div>
+      </li>
+      <li class="step" data-vis="par">
+        <div class="step-card">
+          <figure class="step-photo"><img class="g" src="assets/step-par.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" /><img class="c" src="assets/step-par.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" /></figure>
+          <div class="step-say">
+            <span class="step-n">02</span>
+            <h3 class="h3">Project Analysis Report</h3>
+            <p>We study the project and write a PAR: what it needs, how it can be built and what it involves.</p>
+          </div>
+          <div class="step-vis" aria-hidden="true"></div>
+        </div>
+      </li>
+      <li class="step" data-vis="docs">
+        <div class="step-card">
+          <figure class="step-photo"><img class="g" src="assets/step-docs.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" /><img class="c" src="assets/step-docs.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" /></figure>
+          <div class="step-say">
+            <span class="step-n">03</span>
+            <h3 class="h3">Documents sent</h3>
+            <p>We send you the scope, timeline and cost in writing, based on the PAR, for your approval.</p>
+          </div>
+          <div class="step-vis" aria-hidden="true"></div>
+        </div>
+      </li>
+      <li class="step" data-vis="agree">
+        <div class="step-card">
+          <figure class="step-photo"><img class="g" src="assets/step-agree.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" /><img class="c" src="assets/step-agree.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" /></figure>
+          <div class="step-say">
+            <span class="step-n">04</span>
+            <h3 class="h3">Second meeting</h3>
+            <p>Once you approve the documents, we meet again to settle every detail and finalise the project.</p>
+          </div>
+          <div class="step-vis" aria-hidden="true"></div>
+        </div>
+      </li>
+      <li class="step" data-vis="build">
+        <div class="step-card">
+          <figure class="step-photo"><img class="g" src="assets/step-build.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" /><img class="c" src="assets/step-build.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" /></figure>
+          <div class="step-say">
+            <span class="step-n">05</span>
+            <h3 class="h3">Execution</h3>
+            <p>We build in stages against the approved scope and hand over the finished system.</p>
+          </div>
+          <div class="step-vis" aria-hidden="true"></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+  <div id="stepVis" hidden>
+    <div data-vis="meet"><div class="v v-meet"><div class="vp cal"><div class="vrow"><span class="vl">Introductory meeting</span></div><div class="grid"><i class="" style="--j:0"></i><i class="" style="--j:1"></i><i class="" style="--j:2"></i><i class="" style="--j:3"></i><i class="" style="--j:4"></i><i class="" style="--j:5"></i><i class="" style="--j:6"></i><i class="" style="--j:7"></i><i class="" style="--j:8"></i><i class="" style="--j:9"></i><i class="" style="--j:10"></i><i class="" style="--j:11"></i><i class="" style="--j:12"></i><i class="" style="--j:13"></i><i class="" style="--j:14"></i><i class="" style="--j:15"></i><i class="" style="--j:16"></i><i class="r" style="--j:17"></i><i class="" style="--j:18"></i><i class="" style="--j:19"></i><i class="" style="--j:20"></i><i class="" style="--j:21"></i><i class="" style="--j:22"></i><i class="" style="--j:23"></i><i class="" style="--j:24"></i><i class="" style="--j:25"></i><i class="" style="--j:26"></i><i class="" style="--j:27"></i></div><span class="vtag" style="--d:1.1s">Booked</span></div><div class="vp who"><b>You</b><span class="line"></span><b>HaveStack</b></div></div></div>
+    <div data-vis="par"><div class="v v-par"><div class="vp p3"></div><div class="vp p2"></div><div class="vp p1"><span class="vl">PAR</span><span class="vt">Project Analysis Report</span><i class="vk " style="--w:88%;--j:0"></i><i class="vk " style="--w:72%;--j:1"></i><i class="vk " style="--w:80%;--j:2"></i><i class="vk " style="--w:54%;--j:3"></i><div class="bars"><i class="" style="--h:40%;--j:0"></i><i class="" style="--h:62%;--j:1"></i><i class="" style="--h:50%;--j:2"></i><i class="r" style="--h:88%;--j:3"></i><i class="" style="--h:66%;--j:4"></i></div></div><span class="lens"></span></div></div>
+    <div data-vis="docs"><div class="v v-docs"><div class="vp d1" style="--d:0.00s"><span class="vl">Scope</span><i class="vk " style="--w:84%;--j:0"></i><i class="vk " style="--w:62%;--j:1"></i><i class="vk " style="--w:74%;--j:2"></i><i class="vk " style="--w:48%;--j:3"></i></div><div class="vp d2" style="--d:0.25s"><span class="vl">Timeline</span><i class="vk " style="--w:84%;--j:0"></i><i class="vk " style="--w:62%;--j:1"></i><i class="vk " style="--w:74%;--j:2"></i><i class="vk " style="--w:48%;--j:3"></i></div><div class="vp d3" style="--d:0.50s"><span class="vl">Cost</span><i class="vk " style="--w:84%;--j:0"></i><i class="vk " style="--w:62%;--j:1"></i><i class="vk " style="--w:74%;--j:2"></i><i class="vk " style="--w:48%;--j:3"></i></div><span class="stamp">APPROVED</span></div></div>
+    <div data-vis="agree"><div class="v v-agree"><div class="vp"><span class="vl">Second meeting</span><span class="vt">Project agreement</span><i class="vk " style="--w:90%;--j:0"></i><i class="vk " style="--w:76%;--j:1"></i><i class="vk " style="--w:84%;--j:2"></i><i class="vk " style="--w:60%;--j:3"></i><div class="sigs"><div class="sig"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path pathLength="1" d="M4 22 C14 4 20 4 22 16 S30 28 36 12 S48 6 52 18 S64 24 72 10 S88 14 96 16"/></svg><hr/><span class="vl">HaveStack</span></div><div class="sig"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path pathLength="1" style="--d:1.7s" d="M4 18 C10 8 18 26 26 14 S36 4 44 20 S58 26 62 12 S78 6 84 20 S94 18 97 12"/></svg><hr/><span class="vl">Client</span></div></div></div><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div></div>
+    <div data-vis="build"><div class="v v-build"><div class="vp"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="list"><div class="vrow"><i class="vsq fill" style="--d:0.7s"></i><b>Build</b></div><div class="vrow"><i class="vsq fill" style="--d:1.2s"></i><b>Test</b></div><div class="vrow"><i class="vsq fill" style="--d:1.8s"></i><b>Launch</b></div><div class="vrow"><i class="vsq fill" style="--d:2.4s"></i><b>Handover</b></div></div><div class="meter"><span class="vl">Progress</span><div class="track"></div><i class="vk " style="--w:86%;--j:0"></i><i class="vk " style="--w:64%;--j:1"></i><i class="vk " style="--w:76%;--j:2"></i><span class="vtag" style="--d:2.9s">Live</span></div></div></div></div></div>
   </div>
 </section>
 
-<!-- ============================ CAPABILITIES ============================ -->
-<section class="sect" id="services">
-  <div class="wrap">
-    <h2 class="h2 sect-head rv">What the practice builds.</h2>
-    <p class="lead sect-intro rv">Five practice areas, each carried from specification to live service.</p>
-
-    <div class="tabs rv">
-      <div class="tablist" role="tablist" aria-label="Capabilities">
-        <button class="tab" role="tab" id="t-erp" aria-controls="p-erp" aria-selected="true" tabindex="0" data-cap="erp">
-          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-database"/></svg>Resource planning</button>
-        <button class="tab" role="tab" id="t-learning" aria-controls="p-learning" aria-selected="false" tabindex="-1" data-cap="learning">
-          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-graduation-cap"/></svg>Learning</button>
-        <button class="tab" role="tab" id="t-public" aria-controls="p-public" aria-selected="false" tabindex="-1" data-cap="public">
-          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-globe-hemisphere-west"/></svg>Public services</button>
-        <button class="tab" role="tab" id="t-integration" aria-controls="p-integration" aria-selected="false" tabindex="-1" data-cap="integration">
-          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plugs-connected"/></svg>Integration</button>
-        <button class="tab" role="tab" id="t-managed" aria-controls="p-managed" aria-selected="false" tabindex="-1" data-cap="managed">
-          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gauge"/></svg>Managed operations</button>
-      </div>
-
-      <div class="panel" id="p-erp" role="tabpanel" aria-labelledby="t-erp" tabindex="0">
-        <div class="panel-media"><img src="assets/cap-erp.jpg" alt="" width="1200" height="457" fetchpriority="low" decoding="async" /></div>
-        <div class="panel-body">
-          <h3 class="h3">Enterprise resource planning</h3>
-          <p>One authoritative record of finance, procurement, inventory and payroll, with approval chains enforced in software.</p>
-          <div class="tags"><span class="tag">General ledger</span><span class="tag">Procurement</span><span class="tag">Inventory</span><span class="tag">Payroll</span></div>
+<!-- ============================ SERVICES ============================
+     Watch it get built. Each row's meta (data-shape) picks the scene the
+     screen assembles: web, erp, lms, crm, shop, panel, auto or ai. The
+     scenes are drawn interface sketches, never real figures. -->
+<section class="sect svx-sect" id="services">
+  <div class="svx" id="svx">
+    <div class="svx-pin">
+      <div class="wrap svx-grid">
+        <div class="svx-copy">
+          <h2 class="h2 sect-head">What we build.</h2>
+          <p class="lead sect-intro">Tailored software for businesses and institutions, AI-native from the start.</p>
+          <ol class="svc-list">
+          <li class="svc" data-shape="web" tabindex="0">
+            <figure class="svc-pic"><img src="assets/svc-web.jpg" alt="" width="1440" height="1080" loading="lazy" decoding="async" /></figure>
+            <span class="svc-n">01</span>
+            <div><h3 class="h3">Websites and web apps</h3>
+              <div class="svc-more"><div><p>Company websites, online stores and web applications for any business, designed and built to fit what you do.</p><div class="tags"><span class="tag">Company websites</span><span class="tag">Landing pages</span><span class="tag">Web apps</span><span class="tag">Portals</span></div></div></div></div>
+          </li>
+          <li class="svc" data-shape="erp" tabindex="0">
+            <figure class="svc-pic"><img src="assets/svc-erp.jpg" alt="" width="1440" height="1080" loading="lazy" decoding="async" /></figure>
+            <span class="svc-n">02</span>
+            <div><h3 class="h3">Enterprise resource planning</h3>
+              <div class="svc-more"><div><p>One system for finance, procurement, inventory and payroll, built around how your organisation already works.</p><div class="tags"><span class="tag">Finance</span><span class="tag">Procurement</span><span class="tag">Inventory</span><span class="tag">Payroll</span></div></div></div></div>
+          </li>
+          <li class="svc" data-shape="lms" tabindex="0">
+            <figure class="svc-pic"><img src="assets/svc-lms.jpg" alt="" width="1440" height="1080" loading="lazy" decoding="async" /></figure>
+            <span class="svc-n">03</span>
+            <div><h3 class="h3">Learning management systems</h3>
+              <div class="svc-more"><div><p>Courses, assessment and records for schools, training bodies and companies.</p><div class="tags"><span class="tag">Courses</span><span class="tag">Assessment</span><span class="tag">Certificates</span><span class="tag">Records</span></div></div></div></div>
+          </li>
+          <li class="svc" data-shape="crm" tabindex="0">
+            <figure class="svc-pic"><img src="assets/svc-crm.jpg" alt="" width="1440" height="1080" loading="lazy" decoding="async" /></figure>
+            <span class="svc-n">04</span>
+            <div><h3 class="h3">Customer relationship management</h3>
+              <div class="svc-more"><div><p>Leads, clients and every conversation with them in one place, shared across your team.</p><div class="tags"><span class="tag">Leads</span><span class="tag">Pipeline</span><span class="tag">Follow ups</span><span class="tag">Reports</span></div></div></div></div>
+          </li>
+          <li class="svc" data-shape="shop" tabindex="0">
+            <figure class="svc-pic"><img src="assets/svc-shop.jpg" alt="" width="1440" height="1080" loading="lazy" decoding="async" /></figure>
+            <span class="svc-n">05</span>
+            <div><h3 class="h3">E-commerce platforms</h3>
+              <div class="svc-more"><div><p>Online stores with catalogue, orders, payments and stock, built for your business rather than from a template.</p><div class="tags"><span class="tag">Catalogue</span><span class="tag">Orders</span><span class="tag">Payments</span><span class="tag">Stock</span></div></div></div></div>
+          </li>
+          <li class="svc" data-shape="panel" tabindex="0">
+            <figure class="svc-pic"><img src="assets/svc-panel.jpg" alt="" width="1440" height="1080" loading="lazy" decoding="async" /></figure>
+            <span class="svc-n">06</span>
+            <div><h3 class="h3">Managerial and admin panels</h3>
+              <div class="svc-more"><div><p>Dashboards and control panels that let your team see and run the business from one screen.</p><div class="tags"><span class="tag">Dashboards</span><span class="tag">Roles</span><span class="tag">Approvals</span><span class="tag">Reports</span></div></div></div></div>
+          </li>
+          <li class="svc" data-shape="auto" tabindex="0">
+            <figure class="svc-pic"><img src="assets/svc-auto.jpg" alt="" width="1440" height="1080" loading="lazy" decoding="async" /></figure>
+            <span class="svc-n">07</span>
+            <div><h3 class="h3">Business automation</h3>
+              <div class="svc-more"><div><p>Repetitive work taken off your team: approvals, notifications, documents and data moving between systems.</p><div class="tags"><span class="tag">Workflows</span><span class="tag">Notifications</span><span class="tag">Documents</span><span class="tag">Integrations</span></div></div></div></div>
+          </li>
+          <li class="svc" data-shape="ai" tabindex="0">
+            <figure class="svc-pic"><img src="assets/svc-ai.jpg" alt="" width="1440" height="1080" loading="lazy" decoding="async" /></figure>
+            <span class="svc-n">08</span>
+            <div><h3 class="h3">AI-native software</h3>
+              <div class="svc-more"><div><p>AI built into the system where it helps: search, summaries, assistants and smarter automation.</p><div class="tags"><span class="tag">Assistants</span><span class="tag">Search</span><span class="tag">Summaries</span><span class="tag">Automation</span></div></div></div></div>
+          </li>
+          </ol>
+          <div class="svx-dots" id="svxDots" role="group" aria-label="Choose a service"></div>
         </div>
-      </div>
-      <div class="panel" id="p-learning" role="tabpanel" aria-labelledby="t-learning" tabindex="0" hidden>
-        <div class="panel-media"><img src="assets/cap-learning.jpg" alt="" width="1200" height="457" fetchpriority="low" decoding="async" /></div>
-        <div class="panel-body">
-          <h3 class="h3">Learning platforms</h3>
-          <p>Course delivery, assessment and certification engineered to carry full cohorts through an academic term.</p>
-          <div class="tags"><span class="tag">Course delivery</span><span class="tag">Assessment</span><span class="tag">Certification</span><span class="tag">Transcripts</span></div>
-        </div>
-      </div>
-      <div class="panel" id="p-public" role="tabpanel" aria-labelledby="t-public" tabindex="0" hidden>
-        <div class="panel-media"><img src="assets/cap-public.jpg" alt="" width="1200" height="457" fetchpriority="low" decoding="async" /></div>
-        <div class="panel-body">
-          <h3 class="h3">Public facing platforms</h3>
-          <p>Citizen facing services provisioned for a defined peak load and proven against it before release.</p>
-          <div class="tags"><span class="tag">Service intake</span><span class="tag">Payments</span><span class="tag">Case tracking</span><span class="tag">Accessibility</span></div>
-        </div>
-      </div>
-      <div class="panel" id="p-integration" role="tabpanel" aria-labelledby="t-integration" tabindex="0" hidden>
-        <div class="panel-media"><img src="assets/cap-integration.jpg" alt="" width="1200" height="457" fetchpriority="low" decoding="async" /></div>
-        <div class="panel-body">
-          <h3 class="h3">Integration and internal tooling</h3>
-          <p>Interfaces between the platforms an institution already runs, governed by a documented data contract.</p>
-          <div class="tags"><span class="tag">Interface layer</span><span class="tag">Data migration</span><span class="tag">Admin consoles</span><span class="tag">Reporting</span></div>
-        </div>
-      </div>
-      <div class="panel" id="p-managed" role="tabpanel" aria-labelledby="t-managed" tabindex="0" hidden>
-        <div class="panel-media"><img src="assets/cap-managed.jpg" alt="" width="1200" height="457" fetchpriority="low" decoding="async" /></div>
-        <div class="panel-body">
-          <h3 class="h3">Managed operations</h3>
-          <p>Monitoring, release management, recovery and a named escalation route under a service agreement.</p>
-          <div class="tags"><span class="tag">Monitoring</span><span class="tag">Releases</span><span class="tag">Recovery</span><span class="tag">Escalation</span></div>
+        <div class="svx-stage" aria-hidden="true">
+          <div class="svx-ghost"><span id="svxGhost">01</span></div>
+          <div class="rig" id="rig">
+            <div class="pics" id="pics"><figure class="pic on"><img src="assets/svc-web.jpg" alt="" decoding="async" /></figure></div>
+            <div class="pic-cap" id="picCap"><span id="picN">01</span><b id="picT">Websites and web apps</b></div>
+            <div class="pic-bar"><i></i></div>
+          </div>
+          <div class="svx-cap"><span id="svxNum">01 / 08</span><b id="svxName">Websites and web apps</b></div>
         </div>
       </div>
     </div>
@@ -1188,29 +1278,17 @@ html:not(.js) .rv{opacity:1;transform:none}
 
 <!-- ============================ MAINTENANCE ============================ -->
 <!-- The five frames are the client's own artwork. The facility behind the
-     heading column ships at the brightness it has in the file; the scrim over
-     it is held flat across the text block and then released entirely, so the
-     picture is unmodified everywhere below the last line of type.
-
-     The four on the right carry text edge to edge, so how bright they can go
-     is set by what is legible over them, not by the file. Lifting the list
-     copy to full ink on hover is what buys the brightness: against the resting
-     grey the frame has to stay under a luminance of 0.034, against full ink
-     the ceiling is 0.157, which is 4.7 times the room. That is what let the
-     peak go from 0.047 to between 0.35 and 0.58 and the saturation from 0.30
-     to 0.95. Each frame still has its own ceiling, because the wireframe
-     carries far more lit area than the rest. -->
-<!-- Asymmetric split rather than a fourth run of equal columns. The heading
-     column is sticky, so the reader keeps the section's subject while the four
-     domains scroll past it, and the domains are free to take the height their
-     content actually needs. -->
+     heading column ships at the brightness it has in the file; the four on
+     the right are revealed on hover, lifted copy is what pays for their
+     brightness. The heading column is sticky so the reader keeps the
+     subject while the four areas scroll past it. -->
 <section class="sect sect-band sect-tight" id="maintenance">
   <div class="wrap ops-wrap">
     <div class="ops-aside">
       <div class="ops-aside-in">
-        <h2 class="h2 rv">Systems under management.</h2>
-        <p class="lead sect-intro rv">A system does not end at launch. HaveStack keeps the parts that fail quietly in good order.</p>
-        <p class="ops-note rv">Maintenance is available on systems HaveStack built and, after a written technical review, on systems it did not.</p>
+        <h2 class="h2 rv">Maintenance after launch.</h2>
+        <p class="lead sect-intro rv">A system does not end at launch. HaveStack maintains the systems it builds.</p>
+        <p class="ops-note rv">What a maintenance agreement covers is set out in writing for each project. Systems HaveStack did not build can be taken on after a technical review.</p>
         <a class="tlink rv" href="request.html">Request a meeting <span class="ar" aria-hidden="true">&#8599;</span></a>
       </div>
     </div>
@@ -1223,11 +1301,11 @@ html:not(.js) .rv{opacity:1;transform:none}
           <h3 class="h3">AI and language models</h3>
         </div>
         <ul class="op-list">
-          <li>Model versions pinned, upgrades tested before they land</li>
-          <li>Prompt and output checked against a fixed evaluation set</li>
-          <li>Token spend tracked with a monthly ceiling</li>
-          <li>Fallback routing when a provider degrades</li>
-          <li>Retrieval sources re indexed on a schedule</li>
+          <li>Model versions pinned, upgrades tested first</li>
+          <li>Output checked against an agreed test set</li>
+          <li>Usage and spend monitored</li>
+          <li>A fallback when a provider fails</li>
+          <li>Knowledge sources kept current</li>
         </ul>
         <a class="op-more" href="maintenance-ai.html">Learn more<span class="vh"> about AI and language models</span> <span class="ar" aria-hidden="true">&#8594;</span></a>
       </article>
@@ -1238,11 +1316,11 @@ html:not(.js) .rv{opacity:1;transform:none}
           <h3 class="h3">Databases</h3>
         </div>
         <ul class="op-list">
-          <li>Backups taken on schedule and restored in a drill</li>
-          <li>Slow queries traced, indexes rebuilt</li>
-          <li>Migrations applied with a written rollback</li>
-          <li>Replication and failover verified</li>
-          <li>Growth watched before storage runs out</li>
+          <li>Backups and restore tests</li>
+          <li>Slow queries traced and fixed</li>
+          <li>Migrations with a rollback plan</li>
+          <li>Replication and failover checks</li>
+          <li>Storage growth watched</li>
         </ul>
         <a class="op-more" href="maintenance-databases.html">Learn more<span class="vh"> about Databases</span> <span class="ar" aria-hidden="true">&#8594;</span></a>
       </article>
@@ -1253,11 +1331,11 @@ html:not(.js) .rv{opacity:1;transform:none}
           <h3 class="h3">Backend and infrastructure</h3>
         </div>
         <ul class="op-list">
-          <li>Dependencies patched, advisories reviewed weekly</li>
-          <li>Certificates and domains renewed ahead of expiry</li>
-          <li>Uptime and error rates alerted to a named contact</li>
-          <li>Capacity reviewed against measured load</li>
-          <li>Logs retained for the period the contract sets</li>
+          <li>Dependency and security updates</li>
+          <li>Certificates and domains renewed</li>
+          <li>Uptime and error alerts</li>
+          <li>Capacity reviewed against real load</li>
+          <li>Logs kept for an agreed period</li>
         </ul>
         <a class="op-more" href="maintenance-backend.html">Learn more<span class="vh"> about Backend and infrastructure</span> <span class="ar" aria-hidden="true">&#8594;</span></a>
       </article>
@@ -1268,11 +1346,11 @@ html:not(.js) .rv{opacity:1;transform:none}
           <h3 class="h3">Response and reporting</h3>
         </div>
         <ul class="op-list">
-          <li>Response times set in the service agreement</li>
-          <li>Incidents written up with cause and correction</li>
-          <li>Releases scheduled, never applied unannounced</li>
-          <li>A monthly report the client can file</li>
-          <li>Access reviewed each quarter</li>
+          <li>Response times agreed in writing</li>
+          <li>Incidents written up</li>
+          <li>Releases announced in advance</li>
+          <li>Written reports</li>
+          <li>Access reviews</li>
         </ul>
         <a class="op-more" href="maintenance-response.html">Learn more<span class="vh"> about Response and reporting</span> <span class="ar" aria-hidden="true">&#8594;</span></a>
       </article>
@@ -1281,20 +1359,14 @@ html:not(.js) .rv{opacity:1;transform:none}
 </section>
 
 <!-- ============================ PRODUCTS ============================
-     TODO add the real products. Each row needs a name, one line and a state
-     label. Links are intentionally absent until the URLs are supplied: add an
-     anchor around the name and the row needs no other change. -->
+     Rows come from the products table. The whole section can be switched
+     off from the admin dashboard. -->
 <section class="sect" id="products">
-  <!-- The hall is anchored to the floor of the section rather than stretched
-       over it. At 3.2:1 a cover fit would have cropped away everything except
-       the middle of the corridor; sitting it on the bottom edge keeps the whole
-       composition and puts the vanishing point under the content, which is also
-       exactly where this section had dead space. -->
   <span class="sect-floor" aria-hidden="true"></span>
   <div class="wrap">
     <span class="kicker rv">Products</span>
-    <h2 class="h2 sect-head rv">Software we run ourselves.</h2>
-    <p class="lead sect-intro rv">Products built and operated in house, on the same standards as client work.</p>
+    <h2 class="h2 sect-head rv">Software we build ourselves.</h2>
+    <p class="lead sect-intro rv">Pre-built products developed in house.</p>
     <div class="idx">
       <div class="idx-row rv">
         <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-database"/></svg>
@@ -1320,241 +1392,149 @@ html:not(.js) .rv{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- ============================ CLIENTS ============================
-     TODO add further organisations by copying one plate block. The grid fills
-     automatically, so no layout change is needed as the list grows. Each mark
-     sits on a white field on purpose: the set mixes dark and light logos. -->
+<!-- ============================ CLIENTS ============================ -->
 <section class="sect sect-tight" id="work">
   <div class="wrap">
     <h2 class="h2 sect-head rv">Organisations we build for.</h2>
-    <p class="lead sect-intro rv">Named with their agreement. Further references are available under a non disclosure agreement.</p>
+    <p class="lead sect-intro rv">Named with their agreement.</p>
     <ul class="marks rv">
         <li class="mark" data-org="gungchil"><img src="assets/mark-gungchil.png" alt="Gungchil" width="254" height="160" loading="lazy" decoding="async" /></li>
     </ul>
   </div>
 </section>
 
-<!-- ============================ PARTNERS ============================
-     TODO add a partner by appending one <li class="mark"> here. Wide lockups
-     take a shorter height than square marks so the row reads level; the sizes
-     live next to .mark-w in the stylesheet. -->
+<!-- ============================ PARTNERS ============================ -->
 <section class="sect sect-tight" id="partners">
   <div class="wrap">
     <h2 class="h2 sect-head rv">Official partners.</h2>
-    <p class="lead sect-intro rv">Organisations and institutions that work alongside the practice.</p>
+    <p class="lead sect-intro rv">Organisations and institutions that work alongside HaveStack.</p>
     <ul class="marks rv">
         <li class="mark" data-org="avane-labs"><img src="assets/mark-avane.png" alt="Avane Labs" width="766" height="160" loading="lazy" decoding="async" /></li>
         <li class="mark" data-org="aries"><img src="assets/mark-aries.png" alt="ARIES" width="162" height="160" loading="lazy" decoding="async" /></li>
         <li class="mark" data-org="amaze-youth-chess-tournament"><img src="assets/mark-ayct.png" alt="Amaze Youth Chess Tournament" width="1024" height="160" loading="lazy" decoding="async" /></li>
-        <li class="mark" data-org="first-principles"><img src="assets/mark-fp.png" alt="First Principles" width="601" height="160" loading="lazy" decoding="async" /></li>
         <li class="mark" data-org="the-outliers-club"><img src="assets/mark-toc.png" alt="The Outliers Club" width="901" height="160" loading="lazy" decoding="async" /></li>
     </ul>
   </div>
 </section>
 
-<!-- ============================ SECTORS ============================ -->
+<!-- ============================ ANY BUSINESS ============================
+     The sentence is the point of the section: a visitor can finish it with
+     their own business, and the button carries what they typed into the
+     request form. The wall is section_items under "sectors" (one row per
+     business); the last cell, theirs, stays last when the panel repaints. -->
 <section class="sect sect-wide" id="sectors">
   <div class="wrap">
-    <h2 class="h2 sect-head rv">Where these systems run.</h2>
-    <p class="lead sect-intro rv">Six sectors where a failure is expensive.</p>
-    <div class="mosaic">
-      <article class="scard sc-a rv">
-        <img src="assets/sector-government.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async" />
-        <div class="scard-veil"></div>
-        <h3 class="h3">Government and public administration</h3>
-        <p>Registries, service delivery and internal administration.</p>
-      </article>
-      <article class="scard sc-b rv">
-        <img src="assets/sector-banking.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async" />
-        <div class="scard-veil"></div>
-        <h3 class="h3">Banking and NBFI</h3>
-        <p>Origination, servicing and regulatory reporting.</p>
-      </article>
-      <article class="scard sc-c rv">
-        <img src="assets/sector-education.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async" />
-        <div class="scard-veil"></div>
-        <h3 class="h3">Education</h3>
-        <p>Admissions and academic records.</p>
-      </article>
-      <article class="scard sc-d rv">
-        <img src="assets/sector-healthcare.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async" />
-        <div class="scard-veil"></div>
-        <h3 class="h3">Healthcare</h3>
-        <p>Patient administration under access control.</p>
-      </article>
-      <article class="scard sc-e rv">
-        <img src="assets/sector-realestate.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async" />
-        <div class="scard-veil"></div>
-        <h3 class="h3">Real estate and construction</h3>
-        <p>Cost control and handover records.</p>
-      </article>
-      <article class="scard sc-f rv">
-        <img src="assets/sector-ngo.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async" />
-        <div class="scard-veil"></div>
-        <h3 class="h3">Development and NGO</h3>
-        <p>Programme monitoring and donor reporting.</p>
-      </article>
+    <h2 class="h2 sect-head rv">Who we build for.</h2>
+    <p class="lead sect-intro rv">Anyone with a project and a budget, in any industry. If you can describe it, we can build it.</p>
+    <p class="any-say rv">We build websites and software for <span class="any-red">your business</span>.</p>
+    <div class="any-run rv" aria-hidden="true"><div class="any-run-in"><span>clinics</span><span>schools</span><span>restaurants</span><span>garment factories</span><span>online shops</span><span>NGOs</span><span>startups</span><span>law firms</span><span>gyms</span><span>logistics companies</span><span>hotels</span><span>coaching centres</span><span>pharmacies</span><span>bakeries</span><span>real estate agencies</span><span>salons</span><span>clinics</span><span>schools</span><span>restaurants</span><span>garment factories</span><span>online shops</span><span>NGOs</span><span>startups</span><span>law firms</span><span>gyms</span><span>logistics companies</span><span>hotels</span><span>coaching centres</span><span>pharmacies</span><span>bakeries</span><span>real estate agencies</span><span>salons</span></div></div>
+    <div class="any-act rv">
+      <a class="btn" href="request.html"><span class="btn-face">Request a meeting <span class="ar" aria-hidden="true">&#8599;</span></span></a>
+      <p class="any-hint">Tell us what your business does. We will work out what it needs.</p>
     </div>
+    <ul class="any-wall rv" aria-label="Some of the businesses we build for">
+      <li class="any-cell">Clinics and hospitals</li>
+      <li class="any-cell">Schools and colleges</li>
+      <li class="any-cell">Coaching centres</li>
+      <li class="any-cell">Universities</li>
+      <li class="any-cell">Restaurants and cafes</li>
+      <li class="any-cell">Bakeries</li>
+      <li class="any-cell">Hotels</li>
+      <li class="any-cell">Travel agencies</li>
+      <li class="any-cell">Online shops</li>
+      <li class="any-cell">Retail stores</li>
+      <li class="any-cell">Supermarkets</li>
+      <li class="any-cell">Garment factories</li>
+      <li class="any-cell">Manufacturing</li>
+      <li class="any-cell">Logistics and courier</li>
+      <li class="any-cell">Import and export</li>
+      <li class="any-cell">Real estate</li>
+      <li class="any-cell">Construction</li>
+      <li class="any-cell">Banks and NBFIs</li>
+      <li class="any-cell">Insurance</li>
+      <li class="any-cell">Microfinance</li>
+      <li class="any-cell">NGOs and charities</li>
+      <li class="any-cell">Government offices</li>
+      <li class="any-cell">Law firms</li>
+      <li class="any-cell">Accounting firms</li>
+      <li class="any-cell">Consultancies</li>
+      <li class="any-cell">Startups</li>
+      <li class="any-cell">Agencies</li>
+      <li class="any-cell">Gyms and fitness</li>
+      <li class="any-cell">Salons and spas</li>
+      <li class="any-cell">Pharmacies</li>
+      <li class="any-cell">Diagnostic centres</li>
+      <li class="any-cell">Agriculture</li>
+      <li class="any-cell">Media and publishing</li>
+      <li class="any-cell">Events</li>
+      <li class="any-cell">Personal brands</li>
+      <li><a class="any-yours" href="request.html">Yours. Not on the list? It does not need to be. <span class="ar" aria-hidden="true">&#8599;</span></a></li>
+    </ul>
   </div>
 </section>
 
-<!-- ============================ DELIVERY ============================ -->
-<section class="sect" id="process">
-  <div class="wrap">
-    <span class="kicker rv">Delivery</span>
-    <h2 class="h2 sect-head rv">How an engagement runs.</h2>
-    <p class="lead sect-intro rv">Five stages, each closing on a written output.</p>
-    <!-- A measured line rather than five boxes. The rule is drawn once and the
-         stages hang off it, and every stage uses the same four grid rows so the
-         Output line lands at one height across all five regardless of how long
-         the description above it runs. -->
-    <div class="stages" id="stages">
-      <span class="stages-rule" aria-hidden="true"></span>
-      <article class="stage rv">
-        <span class="stage-node" aria-hidden="true"></span>
-        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg>
-        <h3 class="h3">Discovery</h3>
-        <p>The practice records how the organisation operates today.</p>
-        <div class="stage-out"><span>Output</span><b>Scope document</b></div>
-      </article>
-      <article class="stage rv">
-        <span class="stage-node" aria-hidden="true"></span>
-        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-compass-tool"/></svg>
-        <h3 class="h3">Architecture</h3>
-        <p>Data model, integrations and hosting fixed before any code.</p>
-        <div class="stage-out"><span>Output</span><b>Technical specification</b></div>
-      </article>
-      <article class="stage rv">
-        <span class="stage-node" aria-hidden="true"></span>
-        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg>
-        <h3 class="h3">Build</h3>
-        <p>Delivery in reviewable increments against agreed scope.</p>
-        <div class="stage-out"><span>Output</span><b>Accepted release</b></div>
-      </article>
-      <article class="stage rv">
-        <span class="stage-node" aria-hidden="true"></span>
-        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-handshake"/></svg>
-        <h3 class="h3">Handover</h3>
-        <p>Source, credentials and documentation transfer to the client.</p>
-        <div class="stage-out"><span>Output</span><b>Operations manual</b></div>
-      </article>
-      <article class="stage rv">
-        <span class="stage-node" aria-hidden="true"></span>
-        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pulse"/></svg>
-        <h3 class="h3">Operations</h3>
-        <p>Monitored and maintained under a service agreement.</p>
-        <div class="stage-out"><span>Output</span><b>Service report</b></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ STANDARDS ============================ -->
-<!-- Three groups read as three rows, not three boxes. One hairline separates
-     the groups; the commitments inside a group carry no rule of their own,
-     which is what stops twelve items reading as a spec table. -->
-<section class="sect" id="standards">
-  <div class="wrap">
-    <h2 class="h2 sect-head rv">What HaveStack commits to in writing.</h2>
-    <p class="lead sect-intro rv">Twelve commitments, written into every engagement contract.</p>
-    <div class="std-grid">
-      <section class="std rv" aria-labelledby="s-1">
-        <div class="std-head">
-          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg>
-          <h3 class="h3" id="s-1">Delivery and documentation</h3>
-        </div>
-        <ul class="std-list">
-          <li>Written scope before any code</li>
-          <li>Client read access to the repository</li>
-          <li>One configuration across development, staging and production</li>
-          <li>Each stage accepted against the written specification</li>
-        </ul>
-      </section>
-      <section class="std rv" aria-labelledby="s-2">
-        <div class="std-head">
-          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lock-key"/></svg>
-          <h3 class="h3" id="s-2">Security and access</h3>
-        </div>
-        <ul class="std-list">
-          <li>Least privilege on every account and integration</li>
-          <li>Encryption in transit and at rest</li>
-          <li>Audit trail on every record change</li>
-          <li>Access withdrawn the working day someone leaves</li>
-        </ul>
-      </section>
-      <section class="std rv" aria-labelledby="s-3">
-        <div class="std-head">
-          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-key"/></svg>
-          <h3 class="h3" id="s-3">Ownership and continuity</h3>
-        </div>
-        <ul class="std-list">
-          <li>Intellectual property transfers on final payment</li>
-          <li>Hosting, domains and repositories in the client name</li>
-          <li>Established open technology, documented for another team</li>
-          <li>A notice period and a defined exit process</li>
-        </ul>
-      </section>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ GOVERNANCE ============================ -->
+<!-- ============================ ORIGIN ============================
+     The heading and the paragraph are the "clients" row in site_sections
+     (heading and intro), so they can be edited from Page sections. -->
 <section class="sect sect-band" id="clients">
-  <div class="wrap">
-    <h2 class="h2 sect-head rv">Governance and standing.</h2>
-
-    <div class="gov rv">
-      <div class="gov-top">
-        <div class="gov-say">
-          <h3 class="h3">Corporate standing</h3>
-          <p>HaveStack is an enterprise software practice working in partnership with Amaze Consortium and with ARIES, its research and exploration society.</p>
-          <p>Those relationships give an institutional buyer more than one organisation to examine, and continuity that does not rest on any one individual.</p>
-        </div>
-        <div class="gov-lineage">
-          <h3 class="h4 lin-title">Related organisations</h3>
-          <div class="lin">
-            <div class="lin-item is-self">
-              <span class="lin-dot" aria-hidden="true"></span>
-              <div class="lin-body"><b>HaveStack Technologies</b><span>Software practice</span></div>
-            </div>
-            <div class="lin-item">
-              <span class="lin-dot" aria-hidden="true"></span>
-              <div class="lin-body"><b>Amaze Consortium</b><span>Parent</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <dl class="gov-facts">
-        <div class="gov-fact"><dt>Practice</dt><dd>Independent</dd></div>
-        <div class="gov-fact"><dt>Partners</dt><dd>Amaze Consortium</dd></div>
-        <div class="gov-fact"><dt>Base</dt><dd>Dhaka, Bangladesh</dd></div>
-        <div class="gov-fact"><dt>Field</dt><dd>Enterprise software</dd></div>
+  <div class="wrap origin">
+    <div class="origin-say">
+      <span class="kicker rv">Origin</span>
+      <h2 class="h2 rv">Founded in 2026.</h2>
+      <p class="lead sect-intro rv">HaveStack Technologies was founded in 2026 in Dhaka, Bangladesh, to build websites and software for businesses of every kind. Its parent company is Amaze Consortium.</p>
+    </div>
+    <div class="origin-side rv">
+      <img class="origin-mark" src="assets/logo-amaze-long.png" alt="Amaze Consortium" width="921" height="132" loading="lazy" decoding="async" />
+      <dl class="origin-facts">
+        <div><dt>Founded</dt><dd>2026</dd></div>
+        <div><dt>Parent company</dt><dd>Amaze Consortium</dd></div>
+        <div><dt>Based in</dt><dd>Dhaka, Bangladesh</dd></div>
       </dl>
     </div>
   </div>
+  <div class="origin-year" aria-hidden="true">2026</div>
 </section>
 
-<!-- ============================ ENGAGEMENT ============================ -->
-<!-- The page's one loud moment. Everything above it is restrained on purpose
-     so that the accent arriving here reads as a decision rather than as
-     decoration. It gets the widest section padding on the page. -->
-<section class="sect sect-wide cta-sect" id="book">
+<!-- ============================ FAQ ============================
+     Questions are rows in section_items under "faq": title is the
+     question, body the answer. -->
+<section class="sect" id="faq">
   <div class="wrap">
-    <span class="kicker rv">Engagement</span>
-    <div class="cta-band rv">
-      <div class="cta-say">
-        <h2 class="h2">Start with a meeting.</h2>
-        <p>A first meeting runs about forty minutes. It establishes what the organisation needs and whether HaveStack is the right practice for it. Cost is discussed once the scope is understood.</p>
-      </div>
-      <div class="cta-act">
-        <ol class="cta-steps">
-          <li>Submit the brief</li>
-          <li>Reply within two working days</li>
-          <li>Meeting scheduled</li>
-        </ol>
-        <a class="btn" href="request.html"><span class="btn-face">Request a meeting <span class="ar" aria-hidden="true">&#8599;</span></span></a>
-      </div>
+    <h2 class="h2 sect-head rv">Questions, answered.</h2>
+    <div class="faq">
+      <details class="qa rv"><summary><h3 class="h3">What does HaveStack build?</h3><span class="qa-x" aria-hidden="true"></span></summary>
+        <p>Websites and custom software for any business: websites and web apps, ERP, LMS, CRM, e-commerce platforms, managerial and admin panels, business automation and other tailored systems. We also build our own products.</p></details>
+      <details class="qa rv"><summary><h3 class="h3">Do you only work with certain industries?</h3><span class="qa-x" aria-hidden="true"></span></summary>
+        <p>No. We build for anyone, in any industry, from a small shop to a large institution. If the project is defined and the budget is agreed, we can build it.</p></details>
+      <details class="qa rv"><summary><h3 class="h3">How does a project start?</h3><span class="qa-x" aria-hidden="true"></span></summary>
+        <p>With an introductory meeting. Request one through this site and tell us what you need.</p></details>
+      <details class="qa rv"><summary><h3 class="h3">What is a PAR?</h3><span class="qa-x" aria-hidden="true"></span></summary>
+        <p>A Project Analysis Report. After the first meeting we study the project and write down what it needs, how it can be built and what it involves. The documents you receive are based on it.</p></details>
+      <details class="qa rv"><summary><h3 class="h3">How much does a project cost?</h3><span class="qa-x" aria-hidden="true"></span></summary>
+        <p>It depends on the scope. Cost, payment terms and milestones are agreed in writing before any paid work starts. We do not publish a price list.</p></details>
+      <details class="qa rv"><summary><h3 class="h3">Do you maintain systems after launch?</h3><span class="qa-x" aria-hidden="true"></span></summary>
+        <p>Yes. Maintenance is a separate agreement, and what it covers is set out in writing for each project.</p></details>
+      <details class="qa rv"><summary><h3 class="h3">Who owns the finished software?</h3><span class="qa-x" aria-hidden="true"></span></summary>
+        <p>Ownership is set in the project agreement. Under our standard terms, the intellectual property in work made for you passes to you on final payment.</p></details>
+      <details class="qa rv"><summary><h3 class="h3">Is HaveStack a registered company?</h3><span class="qa-x" aria-hidden="true"></span></summary>
+        <p>Not yet. HaveStack Technologies is an Amaze Consortium company and intends to register. Our Terms of Service explain what that means for an agreement.</p></details>
     </div>
+  </div>
+</section>
+
+<!-- ============================ JOIN OUR TEAM ============================
+     Edited from Admin, Join our team: the heading and text here, the photo
+     (Admin, Images), and where the button goes, either join.html on this
+     site or an outside form. site-content.js applies all three. -->
+<section class="sect sect-wide cta-sect" id="join">
+  <div class="wrap join">
+    <div class="join-say">
+      <span class="kicker rv">Careers</span>
+      <h2 class="h2 rv" id="joinHead">Join our team.</h2>
+      <p class="rv" id="joinText">HaveStack brings together people who want to build technology that lasts. If you want to learn, build and grow with us, we would like to hear from you.</p>
+      <div class="join-act rv"><a class="btn" href="join.html" data-join><span class="btn-face">Join our team <span class="ar" aria-hidden="true">&#8599;</span></span></a></div>
+    </div>
+    <figure class="join-media rv"><img src="assets/join-team.jpg" alt="A team working together around a computer screen" width="1600" height="900" loading="lazy" decoding="async" /></figure>
   </div>
 </section>
 
@@ -1565,38 +1545,37 @@ html:not(.js) .rv{opacity:1;transform:none}
     <div class="foot-grid">
       <div>
         <div class="foot-brand"><img src="assets/logo-mark-96.png" alt="" width="23" height="23" /><span>HaveStack Technologies</span></div>
-        <p>Enterprise software built, integrated and maintained for institutions in Bangladesh.</p>
+        <p>Websites and custom software for any business. Dhaka, Bangladesh.</p>
       </div>
       <div class="foot-col">
-        <h2>Practice</h2>
+        <h2>Company</h2>
         <ul>
-          <li><a href="#about">Mandate</a></li>
-          <li><a href="#services">Capabilities</a></li>
+          <li><a href="#about">How we work</a></li>
+          <li><a href="#services">Services</a></li>
           <li><a href="#maintenance">Maintenance</a></li>
-          <li><a href="#process">Delivery</a></li>
-          <li><a href="#standards">Standards</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="join.html" data-join>Join our team</a></li>
         </ul>
       </div>
       <div class="foot-col">
-        <h2>Register</h2>
+        <h2>Legal</h2>
         <ul>
-          <li><a href="#products">Products</a></li>
-          <li><a href="#work">Clients</a></li>
-          <li><a href="#partners">Partners</a></li>
-          <li><a href="#sectors">Sectors</a></li>
-          <li><a href="#clients">Governance</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h2>Contact</h2>
         <ul>
-          <li><a href="mailto:hello@havestack.tech">hello@havestack.tech</a></li>
+          <li><a href="mailto:havestack@gmail.com">havestack@gmail.com</a></li>
           <li><a href="request.html">Request a meeting</a></li>
         </ul>
       </div>
     </div>
+    <div class="foot-mark" aria-hidden="true"><span style="--i:0">H</span><span style="--i:1">a</span><span style="--i:2">v</span><span style="--i:3">e</span><span style="--i:4">S</span><span style="--i:5">t</span><span style="--i:6">a</span><span style="--i:7">c</span><span style="--i:8">k</span></div>
     <div class="foot-bar">
-      <p>HaveStack Technologies, in partnership with Amaze Consortium</p>
+      <p>HaveStack Technologies, an Amaze Consortium company</p>
       <p>Copyright 2026</p>
     </div>
   </div>
@@ -1606,24 +1585,26 @@ html:not(.js) .rv{opacity:1;transform:none}
 
 <div class="mmenu" id="mmenu" data-open="false" role="dialog" aria-modal="true" aria-label="Site menu">
   <div class="mmenu-top">
-    <a class="brand" href="#top" style="margin-right:auto"><img src="assets/logo-mark-96.png" alt="" width="23" height="23" /><span>HaveStack</span></a>
+    <a class="brand" href="#top" style="margin-right:auto"><img src="assets/logo-mark-96.png" alt="" width="23" height="23" /><span>HaveStack Technologies</span></a>
     <button class="icon-btn" id="mclose" type="button" aria-label="Close menu"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
   </div>
   <nav aria-label="Site">
-    <a href="#about">Mandate</a>
-    <a href="#services">Capabilities</a>
+    <a href="#about">How we work</a>
+    <a href="#services">Services</a>
     <a href="#maintenance">Maintenance</a>
     <a href="#products">Products</a>
     <a href="#work">Clients</a>
     <a href="#partners">Partners</a>
-    <a href="#sectors">Sectors</a>
-    <a href="#process">Delivery</a>
-    <a href="#standards">Standards</a>
-    <a href="#clients">Governance</a>
+    <a href="#sectors">Industries</a>
+    <a href="#faq">FAQ</a>
   </nav>
   <a class="btn" href="request.html" style="align-self:flex-start"><span class="btn-face">Request a meeting <span class="ar" aria-hidden="true">&#8599;</span></span></a>
 </div>
 
+<!-- Smooth, inertial scrolling (Lenis 1.1.13). Skipped for reduced motion,
+     and touch devices keep their own native scrolling. Self-hosted rather than
+     loaded from a CDN, so no third party can run script on the page. -->
+<script src="assets/vendor/lenis.min.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1646,11 +1627,9 @@ html:not(.js) .rv{opacity:1;transform:none}
         if (r && r.catch) r.catch(function () { /* poster stands in */ });
       };
       tryPlay();
-      /* some browsers only release autoplay after the first interaction */
       ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
         window.addEventListener(ev, tryPlay, { once: true, passive: true });
       });
-      /* stop the decoder once the film is off screen, restart when it returns */
       new IntersectionObserver(function (rows) {
         wanted = rows[0].isIntersecting;
         if (wanted) tryPlay();
@@ -1659,6 +1638,27 @@ html:not(.js) .rv{opacity:1;transform:none}
     }
   }
 
+  /* ---------- smooth scroll ----------
+     Lenis drives the wheel; every scroll-linked effect below keeps listening
+     to the window, so it simply receives smoother input. In-page links go
+     through Lenis too, so they glide instead of jumping. */
+  var lenis = null;
+  if (window.Lenis && !reduce.matches) {
+    lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute('href');
+      var el = id === '#top' ? document.body : document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      lenis.scrollTo(el, { offset: id === '#top' ? 0 : -70 });
+      history.replaceState(null, '', id);
+    });
+  }
+  window.HSLenis = lenis;
+
   /* mobile menu */
   var menu = document.getElementById('mmenu'), burger = document.getElementById('burger'), page = document.getElementById('page');
   function menuOpen(){ return menu.getAttribute('data-open') === 'true'; }
@@ -1666,6 +1666,7 @@ html:not(.js) .rv{opacity:1;transform:none}
     menu.setAttribute('data-open', open ? 'true' : 'false');
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     document.body.style.overflow = open ? 'hidden' : '';
+    if (lenis) { if (open) lenis.stop(); else lenis.start(); }
     page.toggleAttribute('inert', open);
     if (open){ page.setAttribute('aria-hidden','true'); menu.querySelector('a').focus(); }
     else { page.removeAttribute('aria-hidden'); if (restore !== false) burger.focus(); }
@@ -1712,57 +1713,181 @@ html:not(.js) .rv{opacity:1;transform:none}
       revealer.observe(el);
     });
   });
+  var fm = document.querySelector('.foot-mark');
+  if (fm) revealer.observe(fm);
 
-  /* delivery */
-  var stages = document.getElementById('stages');
-  new IntersectionObserver(function(rows,obs){ if(!rows[0].isIntersecting) return; stages.classList.add('in'); obs.disconnect(); },
-    { threshold: .25 }).observe(stages);
-
-  /* capability tabs
-     Delegated rather than bound tab by tab. The admin panel can replace what
-     is inside the tablist, and a handler attached to a button that no longer
-     exists would leave the widget dead with no sign of why. Reading the tabs
-     at the moment of the event means the set can change underneath it. */
-  var tablist = document.querySelector('.tablist');
-  function allTabs(){ return Array.prototype.slice.call(document.querySelectorAll('.tab')); }
-  function selectTab(tab, focus){
-    allTabs().forEach(function(t){
-      var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      var p = document.getElementById(t.getAttribute('aria-controls'));
-      if (p) p.hidden = !on;
-    });
-    if (focus) tab.focus();
-  }
-  if (tablist) {
-    tablist.addEventListener('click', function(e){
-      var t = e.target.closest && e.target.closest('.tab');
-      if (t) selectTab(t);
-    });
-    tablist.addEventListener('keydown', function(e){
-      var t = e.target.closest && e.target.closest('.tab');
-      if (!t) return;
-      var list = allTabs(), i = list.indexOf(t), n = null;
-      if(e.key==='ArrowRight'||e.key==='ArrowDown') n=list[(i+1)%list.length];
-      else if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=list[(i-1+list.length)%list.length];
-      else if(e.key==='Home') n=list[0];
-      else if(e.key==='End') n=list[list.length-1];
-      if(!n) return;
-      e.preventDefault(); selectTab(n,true);
+  /* ---------- scroll driven details ----------
+     One handler, throttled to the frame. Everything it moves is a CSS
+     variable or a class, so the stylesheet owns the look and a reader with
+     reduced motion simply gets the finished state. Elements are looked up
+     each frame because the admin panel may have replaced them. */
+  function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  /* each step gets the illustration its icon names, copied from the pool;
+     rows that name none (or an unknown one) fall back to their position */
+  var VIS = ['meet', 'par', 'docs', 'agree', 'build'];
+  function fillVis(){
+    var pool = document.getElementById('stepVis');
+    if (!pool) return;
+    document.querySelectorAll('#flow .step').forEach(function(st, i){
+      st.style.setProperty('--k', i);
+      var want = st.getAttribute('data-vis');
+      if (VIS.indexOf(want) < 0) want = VIS[i % VIS.length];
+      var slot = st.querySelector('.step-vis');
+      if (!slot || slot.getAttribute('data-has') === want) return;
+      var src = pool.querySelector('[data-vis="' + want + '"]');
+      if (!src) return;
+      slot.textContent = '';
+      slot.appendChild(src.firstElementChild.cloneNode(true));
+      slot.setAttribute('data-has', want);
     });
   }
-  document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('[data-go]');
-    if(!a) return;
-    var t=document.querySelector('.tab[data-cap="'+a.getAttribute('data-go')+'"]');
-    if(!t) return;
-    e.preventDefault();
-    selectTab(t);
-    var svc = document.getElementById('services');
-    if (svc) svc.scrollIntoView({behavior: reduce.matches?'auto':'smooth', block:'start'});
-    t.focus({preventScroll:true});
-  });
+  var wide = matchMedia('(min-width: 1024px)');
+  var ticking = false;
+  function frame(){
+    ticking = false;
+    var vh = innerHeight, y = scrollY, max = document.documentElement.scrollHeight - vh;
+    root.style.setProperty('--gx', (y * 0.25).toFixed(1) + 'px');
+
+    /* ---------- how we work ----------
+       The lit step is the last card to have reached the upper part of the
+       screen; it plays its drawing once. The card under it shrinks and dims
+       in proportion to how much of it the next card covers. */
+    var flow = document.getElementById('flow');
+    if (flow) {
+      fillVis();
+      var steps = flow.querySelectorAll('.step'), cur = -1;
+      steps.forEach(function(st, i){ if (st.getBoundingClientRect().top < vh * 0.62) cur = i; });
+      steps.forEach(function(st, i){
+        var next = steps[i + 1], cover = 0;
+        if (next && !reduce.matches) {
+          var a = st.getBoundingClientRect(), b = next.getBoundingClientRect();
+          cover = clamp((a.bottom - b.top) / a.height);
+        }
+        st.style.setProperty('--cover', cover.toFixed(3));
+        if ((i === cur) !== st.classList.contains('on')) st.classList.toggle('on', i === cur);
+        if (i <= cur || reduce.matches) { var v = st.querySelector('.step-vis'); if (v && v.firstElementChild && !v.classList.contains('seen')) v.classList.add('seen'); }
+      });
+    }
+
+    /* ---------- what we build ----------
+       Wide screens pin the section and step through the services with the
+       scroll; elsewhere the lit row is the one nearest the middle. Either
+       way the screen shows that row's scene and turns a little with it. */
+    var svx = document.getElementById('svx');
+    if (svx) {
+      var srows = svx.querySelectorAll('.svc'), n = srows.length, idx = 0, local = 0.5;
+      var pinned = wide.matches && !reduce.matches;
+      svx.style.setProperty('--n', n);
+      if (pinned) {
+        var sr = svx.getBoundingClientRect(), span = sr.height - vh;
+        var sp = span > 0 ? clamp(-sr.top / span) : 0;
+        idx = Math.min(n - 1, Math.floor(sp * n)); local = sp * n - idx;
+      } else if (!wide.matches) {
+        /* the carousel: the card nearest the middle of the strip */
+        var strip = svx.querySelector('.svc-list'), mid = strip.scrollLeft + strip.clientWidth / 2, bd = 1e9;
+        srows.forEach(function(row, i){ var d = Math.abs(row.offsetLeft + row.offsetWidth / 2 - mid); if (d < bd) { bd = d; idx = i; } });
+      } else {
+        var bd2 = 1e9;
+        srows.forEach(function(row, i){ var b = row.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - vh * 0.6); if (d < bd2) { bd2 = d; idx = i; } });
+      }
+      var shape = srows[idx] ? (srows[idx].getAttribute('data-shape') || 'web') : 'web';
+      if (!svx.querySelector('.scene[data-scene="' + shape + '"]')) shape = 'web';
+      srows.forEach(function(row, i){ var on = i === idx; if (on !== row.classList.contains('is-on')) row.classList.toggle('is-on', on); });
+      /* the lit row's photo wipes up over the last one */
+      var pics = document.getElementById('pics'), rig = document.getElementById('rig');
+      if (pics) {
+        var srcs = [].map.call(srows, function(r){ var im = r.querySelector('.svc-pic img'); return im ? im.getAttribute('src') : ''; });
+        if (pics.getAttribute('data-key') !== srcs.join('|')) {
+          pics.setAttribute('data-key', srcs.join('|'));
+          pics.textContent = '';
+          srcs.forEach(function(src){
+            var f = document.createElement('figure'), im = document.createElement('img');
+            f.className = 'pic'; im.alt = ''; im.decoding = 'async'; if (src) im.src = src;
+            f.appendChild(im); pics.appendChild(f);
+          });
+          pics.removeAttribute('data-idx');
+        }
+        if (pics.getAttribute('data-idx') !== String(idx)) {
+          var had = pics.hasAttribute('data-idx'), was = +pics.getAttribute('data-idx');
+          [].forEach.call(pics.children, function(f, i){ f.classList.toggle('on', i === idx); f.classList.toggle('was', had && i === was); });
+          pics.setAttribute('data-idx', idx);
+          var cap = document.getElementById('picCap');
+          if (cap && had) { cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap'); }
+        }
+      }
+      var two = function(v){ return String(v).padStart(2, '0'); };
+      var pn = document.getElementById('picN'), pt = document.getElementById('picT'), gh = document.getElementById('svxGhost');
+      if (pn) pn.textContent = two(idx + 1);
+      if (gh) gh.textContent = two(idx + 1);
+      if (pt && srows[idx]) pt.textContent = srows[idx].querySelector('.h3').textContent;
+      if (rig) {
+        rig.style.setProperty('--loc', local.toFixed(3));
+        if (!reduce.matches) {
+          rig.style.setProperty('--ry', (-7 + local * 6 + ptr.x * 5).toFixed(2) + 'deg');
+          rig.style.setProperty('--rx', (4 - ptr.y * 4).toFixed(2) + 'deg');
+        }
+      }
+      var dots = document.getElementById('svxDots');
+      if (dots) {
+        if (dots.children.length !== n) {
+          dots.innerHTML = '';
+          srows.forEach(function(row, i){
+            var b = document.createElement('button');
+            b.type = 'button'; b.setAttribute('data-to', i);
+            b.setAttribute('aria-label', row.querySelector('.h3').textContent);
+            dots.appendChild(b);
+          });
+        }
+        [].forEach.call(dots.children, function(b, i){ if (i === idx) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      }
+      var num = document.getElementById('svxNum'), nm = document.getElementById('svxName');
+      if (num) num.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+      if (nm && srows[idx]) nm.textContent = srows[idx].querySelector('.h3').textContent;
+    }
+  }
+  function onScroll(){ if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+
+  /* the photo leans toward the pointer */
+  var ptr = { x: 0, y: 0 };
+  var stage = document.querySelector('.svx-stage');
+  if (stage) {
+    stage.parentNode.addEventListener('pointermove', function (e) {
+      var b = stage.getBoundingClientRect();
+      ptr.x = Math.max(-1, Math.min(1, (e.clientX - b.left) / b.width * 2 - 1));
+      ptr.y = Math.max(-1, Math.min(1, (e.clientY - b.top) / b.height * 2 - 1));
+      onScroll();
+    });
+  }
+
+  /* a row in the list jumps to its step */
+  var svxEl = document.getElementById('svx');
+  if (svxEl) {
+    var go = function (row) {
+      var list = [].slice.call(svxEl.querySelectorAll('.svc')), i = list.indexOf(row);
+      if (i < 0) return;
+      if (!wide.matches) {
+        var strip = svxEl.querySelector('.svc-list');
+        strip.scrollTo({ left: row.offsetLeft - (strip.clientWidth - row.offsetWidth) / 2, behavior: reduce.matches ? 'auto' : 'smooth' });
+        return;
+      }
+      if (reduce.matches) return;
+      var top = svxEl.getBoundingClientRect().top + scrollY, span = svxEl.offsetHeight - innerHeight;
+      var to = top + span * (i + 0.5) / list.length;
+      if (window.HSLenis) HSLenis.scrollTo(to); else scrollTo({ top: to, behavior: 'smooth' });
+    };
+    svxEl.addEventListener('click', function (e) {
+      var d = e.target.closest('[data-to]');
+      if (d) { go(svxEl.querySelectorAll('.svc')[+d.getAttribute('data-to')]); return; }
+      var r = e.target.closest('.svc'); if (r) go(r);
+    });
+    var strip = svxEl.querySelector('.svc-list');
+    if (strip) strip.addEventListener('scroll', onScroll, { passive: true });
+    svxEl.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.svc')) { e.preventDefault(); go(e.target.closest('.svc')); } });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  frame();
+  window.HSFrame = frame;   // site-content.js calls this after it repaints rows
 })();
 </script>
 <!-- Lets the admin panel change this page. The markup above already holds

@@ -27,5 +27,5 @@ window.SITE_CONFIG = {
 
   /* Where a brief goes when there is no backend, and the address shown
      throughout the site. */
-  contactEmail: 'hello@havestack.tech'
+  contactEmail: 'havestack@gmail.com'
 };

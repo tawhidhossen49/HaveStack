@@ -106,7 +106,7 @@ window.ConsoleUI = (function () {
         '<aside class="rail" id="rail">' +
           '<a class="rail-brand" href="' + (cfg.home || "index.html") + '">' +
             '<img src="../assets/logo-mark-96.png" alt="" width="24" height="24" />' +
-            "<span><b>HaveStack</b><small>" + escapeHtml(cfg.word || "Console") + "</small></span>" +
+            "<span><b>HaveStack Technologies</b><small>" + escapeHtml(cfg.word || "Console") + "</small></span>" +
           "</a>" +
           '<nav class="nav" aria-label="Sections">' + nav + "</nav>" +
           '<div class="rail-foot">' +

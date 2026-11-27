@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>AI and language models | Systems under management | HaveStack Technologies</title>
-<meta name="description" content="How HaveStack maintains AI and language model features in production: version pinning, standing evaluation sets, token ceilings, provider fallback and retrieval freshness." />
+<title>AI and language models | Maintenance | HaveStack Technologies</title>
+<meta name="description" content="What maintaining AI and language model features involves: version pinning, evaluation sets, spend limits, provider fallback and retrieval freshness, and what an agreement can cover." />
 <link rel="icon" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/favicon.png" />
 <meta name="color-scheme" content="dark" />
@@ -12,8 +12,8 @@
 <link rel="canonical" href="https://havestack.tech/maintenance-ai.html" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="HaveStack Technologies" />
-<meta property="og:title" content="AI and language models | Systems under management" />
-<meta property="og:description" content="How HaveStack maintains AI and language model features in production: version pinning, standing evaluation sets, token ceilings, provider fallback and retrieval freshness." />
+<meta property="og:title" content="AI and language models | Maintenance" />
+<meta property="og:description" content="What maintaining AI and language model features involves: version pinning, evaluation sets, spend limits, provider fallback and retrieval freshness, and what an agreement can cover." />
 <meta property="og:image" content="https://havestack.tech/assets/og-card.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="assets/domain.css" />
@@ -35,7 +35,7 @@
   <div class="wrap head-in">
     <a class="brand" href="index.html">
       <img src="assets/logo-mark-96.png" alt="" width="23" height="23" />
-      <span>HaveStack</span>
+      <span>HaveStack Technologies</span>
     </a>
     <nav class="crumb" aria-label="Breadcrumb">
       <a class="home" href="index.html">Home</a>
@@ -52,13 +52,13 @@
 
   <div class="mast">
     <div class="wrap">
-      <span class="kicker">Systems under management</span>
+      <span class="kicker">Maintenance</span>
       <h1 class="h1">Keeping a language model honest after launch.</h1>
       <p class="lead">A model that passed review in March is not the same product in September. The weights move, the prompts drift, the retrieval corpus goes stale and the bill grows. Maintenance is what keeps a language feature behaving the way it behaved on the day it was accepted.</p>
       <dl class="facts">
         <div><dt>Applies to</dt><dd>Any feature calling a hosted or self hosted model</dd></div>
-        <div><dt>Cadence</dt><dd>Evaluation on every change, review each month</dd></div>
-        <div><dt>Evidence</dt><dd>Eval results, token ledger, incident record</dd></div>
+        <div><dt>Schedule</dt><dd>Agreed in writing for each project</dd></div>
+        <div><dt>Evidence</dt><dd>Set out in the maintenance agreement</dd></div>
       </dl>
     </div>
   </div>
@@ -75,7 +75,7 @@
             <li><a href="#cost">Cost is an operational limit, not a surprise</a></li>
             <li><a href="#fallback">What happens when the provider is having a bad day</a></li>
             <li><a href="#retrieval">Retrieval that is current, or honest about not being</a></li>
-            <li><a href="#agreement">What goes into the agreement</a></li>
+            <li><a href="#agreement">What an agreement can include</a></li>
             <li><a href="#terms">Terms used here</a></li>
             <li><a href="#references">References</a></li>
           </ul>
@@ -92,7 +92,7 @@
 
         <section id="pinning" class="rv">
           <h2 class="h2">Pinning, so that change is a decision.</h2>
-          <p>Every model reference in a HaveStack system names an explicit version. Not the provider alias that quietly follows the newest checkpoint, the version. An upgrade is then something the practice chooses and tests, on a date, rather than something that arrives on a Tuesday.</p>
+          <p>Good practice is for every model reference to name an explicit version, not the provider alias that quietly follows the newest checkpoint. An upgrade is then something that is chosen and tested on a date, rather than something that arrives on a Tuesday.</p>
           <p>Pinning the weights alone is not enough, because the model is only one of the artefacts that decides an answer. Current LLMOps practice treats prompt templates, retrieval indexes and guardrail configuration as versioned artefacts in their own right, each tied to the release that shipped it. A response that was wrong last week can then be traced to the exact combination that produced it.</p>
           <ul class="points">
             <li>The model version is written down, never inherited from an alias</li>
@@ -108,13 +108,13 @@
           <h2 class="h2">Evaluation is a standing test, not a launch gate.</h2>
           <p>A fixed evaluation set is a body of representative inputs with known good outputs, held constant so that results are comparable over time. It is run before any change to a model, a prompt or a retrieval source, and the result is compared against the last accepted run rather than against an abstract idea of quality.</p>
           <p>The distinction that matters in practice is between evaluation and monitoring. Evaluation validates a candidate before it reaches users, on data you control. Monitoring catches what evaluation could not anticipate, on live traffic. A system with only the first has no idea what real users are experiencing; a system with only the second learns about every problem from the people it affects.</p>
-          <p>HaveStack runs both, and keeps the evaluation set under version control with the system, so that a client can read it.</p>
+          <p>A maintenance agreement can cover both, with the evaluation set kept under version control alongside the system so that the client can read it.</p>
         </section>
 
         <section id="cost" class="rv">
           <h2 class="h2">Cost is an operational limit, not a surprise.</h2>
           <p>Token spend is the one part of a language feature that can fail while everything else works perfectly. Usage grows, a prompt gets longer, a retrieval step starts returning more context, and the monthly figure moves without any single change looking significant.</p>
-          <p>Every system HaveStack maintains logs input and output token counts per call, attributes them to a feature, and carries a monthly ceiling agreed in the service agreement. Crossing an agreed fraction of that ceiling raises an alert to a named contact rather than an invoice at the end of the month.</p>
+          <p>The control is to log input and output token counts per call, attribute them to a feature, and set a spending ceiling in the maintenance agreement. Crossing an agreed fraction of that ceiling then raises an alert to a named contact rather than an invoice at the end of the month.</p>
         </section>
 
         <section id="fallback" class="rv">
@@ -126,20 +126,20 @@
         <section id="retrieval" class="rv">
           <h2 class="h2">Retrieval that is current, or honest about not being.</h2>
           <p>Where a feature answers from an organisation’s own documents, the answer is only as good as the last index build. A retrieval corpus that has not been rebuilt since a policy changed will answer confidently from the old policy, and nothing in the output will indicate that it is out of date.</p>
-          <p>Re indexing runs on a schedule written into the agreement, the build carries a timestamp, and the system can report when it last ran. Where currency genuinely matters, that timestamp is surfaced to the user rather than kept in a log.</p>
+          <p>Re indexing can run on a schedule written into the agreement, with each build carrying a timestamp so the system can report when it last ran. Where currency genuinely matters, that timestamp is surfaced to the user rather than kept in a log.</p>
         </section>
         <section id="agreement" class="rv">
           <h2 class="h2">Written down, or it does not happen.</h2>
-          <p>Maintenance that is not written down is a favour, and a favour stops the moment somebody is busy. These are the clauses that make the practice above enforceable.</p>
+          <p>Maintenance that is not written down is a favour, and a favour stops the moment somebody is busy. These are the clauses an agreement can include. Which of them apply is agreed for each project.</p>
           <div class="pact">
-            <h3 class="h3">What goes into the agreement</h3>
+            <h3 class="h3">What an agreement can include</h3>
             <ul>
               <li>The model version, prompt version and index build in production at handover</li>
               <li>The evaluation set, its pass threshold, and who signs off a change to it</li>
-              <li>A monthly token ceiling and the contact alerted before it is reached</li>
+              <li>A spending ceiling and the contact alerted before it is reached</li>
               <li>The fallback provider, the conditions that trigger it, and how often it is exercised</li>
               <li>The re indexing schedule for every retrieval source</li>
-              <li>A monthly written report covering evaluation results, spend and incidents</li>
+              <li>Written reports covering evaluation results, spend and incidents, at an agreed interval</li>
             </ul>
           </div>
         </section>
@@ -148,14 +148,14 @@
           <dl class="defs">
             <div><dt>Evaluation set</dt><dd>A fixed body of representative inputs with known good outputs, held constant so results are comparable between runs.</dd></div>
             <div><dt>Drift</dt><dd>Movement in the distribution of real inputs, or in the model beneath them, that changes output quality without any code change.</dd></div>
-            <div><dt>Token ceiling</dt><dd>An agreed monthly limit on spend, with an alert threshold below it, so cost is bounded rather than observed.</dd></div>
+            <div><dt>Token ceiling</dt><dd>An agreed limit on spend over a period, with an alert threshold below it, so cost is bounded rather than observed.</dd></div>
             <div><dt>Fallback routing</dt><dd>A defined second provider and the measured conditions under which traffic moves to it.</dd></div>
             <div><dt>Re indexing</dt><dd>Rebuilding a retrieval corpus so that answers reflect current source documents rather than the state at launch.</dd></div>
           </dl>
         </section>
         <section id="references" class="rv">
           <h2 class="h2">References.</h2>
-          <p>Published guidance this page draws on. HaveStack does not claim authorship of the practice described; it claims to follow it.</p>
+          <p>Published guidance this page draws on. HaveStack does not claim authorship of the practice described.</p>
           <ol class="refs">
             <li><span>01</span><div><a href="https://www.openlayer.com/blog/llm-observability-complete-guide" rel="noopener noreferrer" target="_blank">LLM observability: a complete guide to monitoring AI applications</a>. Openlayer.</div></li>
             <li><span>02</span><div><a href="https://portkey.ai/blog/the-complete-guide-to-llm-observability/" rel="noopener noreferrer" target="_blank">The complete guide to LLM observability</a>. Portkey.</div></li>
@@ -194,13 +194,13 @@
       <div class="cta-band">
         <div class="cta-say">
           <h2 class="h2">Start with a meeting.</h2>
-          <p>Maintenance is available on systems HaveStack built and, after a written technical review, on systems it did not. A first meeting runs about forty minutes and establishes what is already in place.</p>
+          <p>Maintenance is available on systems HaveStack built and, after a written technical review, on systems it did not. A first meeting establishes what is already in place.</p>
         </div>
         <div class="cta-act">
           <ol class="cta-steps">
             <li>Submit the brief</li>
-            <li>Reply within two working days</li>
-            <li>Meeting scheduled</li>
+            <li>We reply by email</li>
+            <li>Introductory meeting</li>
           </ol>
           <a class="btn" href="request.html"><span class="btn-face">Request a meeting <span class="ar" aria-hidden="true">&#8599;</span></span></a>
         </div>
@@ -214,15 +214,15 @@
     <div class="foot-grid">
       <a class="foot-brand" href="index.html">
         <img src="assets/logo-mark-96.png" alt="" width="23" height="23" />
-        <span>HaveStack</span>
+        <span>HaveStack Technologies</span>
       </a>
       <a href="index.html#maintenance">Maintenance</a>
-      <a href="index.html#standards">Standards</a>
-      <a href="index.html#clients">Governance</a>
-      <a href="mailto:hello@havestack.tech">hello@havestack.tech</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:havestack@gmail.com">havestack@gmail.com</a>
     </div>
     <div class="foot-bar">
-      <p>HaveStack Technologies, in partnership with Amaze Consortium</p>
+      <p>HaveStack Technologies, an Amaze Consortium company</p>
       <p>Copyright 2026</p>
     </div>
   </div>

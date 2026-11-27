@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Databases | Systems under management | HaveStack Technologies</title>
-<meta name="description" content="How HaveStack maintains production databases: recovery objectives, restore drills, query performance, reversible migrations, failover verification and capacity." />
+<title>Databases | Maintenance | HaveStack Technologies</title>
+<meta name="description" content="What maintaining a production database involves: recovery objectives, restore drills, query performance, reversible migrations, failover checks and capacity, and what an agreement can cover." />
 <link rel="icon" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/favicon.png" />
 <meta name="color-scheme" content="dark" />
@@ -12,8 +12,8 @@
 <link rel="canonical" href="https://havestack.tech/maintenance-databases.html" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="HaveStack Technologies" />
-<meta property="og:title" content="Databases | Systems under management" />
-<meta property="og:description" content="How HaveStack maintains production databases: recovery objectives, restore drills, query performance, reversible migrations, failover verification and capacity." />
+<meta property="og:title" content="Databases | Maintenance" />
+<meta property="og:description" content="What maintaining a production database involves: recovery objectives, restore drills, query performance, reversible migrations, failover checks and capacity, and what an agreement can cover." />
 <meta property="og:image" content="https://havestack.tech/assets/og-card.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="assets/domain.css" />
@@ -35,7 +35,7 @@
   <div class="wrap head-in">
     <a class="brand" href="index.html">
       <img src="assets/logo-mark-96.png" alt="" width="23" height="23" />
-      <span>HaveStack</span>
+      <span>HaveStack Technologies</span>
     </a>
     <nav class="crumb" aria-label="Breadcrumb">
       <a class="home" href="index.html">Home</a>
@@ -52,13 +52,13 @@
 
   <div class="mast">
     <div class="wrap">
-      <span class="kicker">Systems under management</span>
+      <span class="kicker">Maintenance</span>
       <h1 class="h1">A backup you have never restored is not a backup.</h1>
       <p class="lead">Most database work after launch is not tuning. It is proving, on a schedule, that the things everyone assumes are true actually are: that the backup restores, that the replica can take over, that the migration has a way back, and that storage will not run out on a Sunday.</p>
       <dl class="facts">
-        <div><dt>Applies to</dt><dd>Any system of record HaveStack builds or adopts</dd></div>
-        <div><dt>Cadence</dt><dd>Restore drill each quarter, capacity review each month</dd></div>
-        <div><dt>Evidence</dt><dd>Timed drill record, migration log, growth report</dd></div>
+        <div><dt>Applies to</dt><dd>Any system of record under a maintenance agreement</dd></div>
+        <div><dt>Schedule</dt><dd>Agreed in writing for each project</dd></div>
+        <div><dt>Evidence</dt><dd>Set out in the maintenance agreement</dd></div>
       </dl>
     </div>
   </div>
@@ -75,7 +75,7 @@
             <li><a href="#migrations">Every migration ships with the way back</a></li>
             <li><a href="#failover">Replication is not failover until you have failed over</a></li>
             <li><a href="#capacity">Storage runs out on a schedule you can predict</a></li>
-            <li><a href="#agreement">What goes into the agreement</a></li>
+            <li><a href="#agreement">What an agreement can include</a></li>
             <li><a href="#terms">Terms used here</a></li>
             <li><a href="#references">References</a></li>
           </ul>
@@ -93,7 +93,7 @@
         <section id="drills" class="rv">
           <h2 class="h2">The restore drill.</h2>
           <p>A backup job that reports success has proved that a file was written. It has not proved that the file contains a usable database, that the restore procedure still matches the current schema, or that anybody on the team can run it without the person who wrote it.</p>
-          <p>HaveStack runs timed restore drills on a quarterly cadence, into a separate environment, against the written runbook. Every step is timed: provisioning, restoring the data, reconfiguring networking, validating application health. The measured total is what the recovery time objective is checked against, because a target nobody has timed is an aspiration.</p>
+          <p>A restore drill is a timed rehearsal, run into a separate environment against the written runbook, at an interval set in the maintenance agreement. Every step is timed: provisioning, restoring the data, reconfiguring networking, validating application health. The measured total is what the recovery time objective is checked against, because a target nobody has timed is an aspiration.</p>
           <p>Two rules make the drill worth running. It is performed against the runbook as written, so that gaps in the document surface rather than being filled in from memory. And correctness is signed off by somebody other than the person who performed the restore.</p>
           <ul class="points">
             <li>Restore into a separate environment, never over the live one</li>
@@ -114,32 +114,32 @@
         <section id="migrations" class="rv">
           <h2 class="h2">Every migration ships with the way back.</h2>
           <p>Schema changes are the class of change most likely to be irreversible and least likely to be rehearsed. A migration that adds a column is safe. A migration that drops one, rewrites a type or backfills fifty million rows is a small outage waiting for a bad afternoon.</p>
-          <p>HaveStack writes the rollback with the migration, applies both to a copy of production sized data before they touch the live system, and runs the migration inside a window agreed in advance. Where a change cannot be reversed, that fact is stated in writing before it is applied, and the backup taken immediately before it becomes the way back.</p>
+          <p>The safe pattern is to write the rollback with the migration, apply both to a copy of production sized data before they touch the live system, and run the migration inside a window agreed in advance. Where a change cannot be reversed, that fact is stated in writing before it is applied, and the backup taken immediately before it becomes the way back.</p>
         </section>
 
         <section id="failover" class="rv">
           <h2 class="h2">Replication is not failover until you have failed over.</h2>
           <p>A standby that is receiving data is doing half the job. The other half is promotion: the moment the primary is gone and something has to take its place, with the application following it. That path either has been walked or it has not.</p>
-          <p>Failover is exercised deliberately, replication lag is monitored against an agreed threshold rather than watched occasionally, and the promotion procedure lives in the same runbook as the restore. A team that has promoted a replica in a drill will do it in twenty minutes. A team that has only read about it will not.</p>
+          <p>Failover is exercised deliberately, replication lag is monitored against an agreed threshold rather than watched occasionally, and the promotion procedure lives in the same runbook as the restore. A team that has promoted a replica in a drill does it calmly. A team that has only read about it does not.</p>
         </section>
 
         <section id="capacity" class="rv">
           <h2 class="h2">Storage runs out on a schedule you can predict.</h2>
           <p>Disk exhaustion is among the most predictable failures in operations and one of the most common causes of unplanned downtime, because the growth curve is visible for months before it matters and nobody is looking at it.</p>
-          <p>Growth is tracked against provisioned capacity, a projection is included in the monthly report, and the threshold for action is set far enough ahead that expansion is a planned change rather than an emergency.</p>
+          <p>Growth is tracked against provisioned capacity, a projection is included in the regular report, and the threshold for action is set far enough ahead that expansion is a planned change rather than an emergency.</p>
         </section>
         <section id="agreement" class="rv">
           <h2 class="h2">Written down, or it does not happen.</h2>
-          <p>Maintenance that is not written down is a favour, and a favour stops the moment somebody is busy. These are the clauses that make the practice above enforceable.</p>
+          <p>Maintenance that is not written down is a favour, and a favour stops the moment somebody is busy. These are the clauses an agreement can include. Which of them apply is agreed for each project.</p>
           <div class="pact">
-            <h3 class="h3">What goes into the agreement</h3>
+            <h3 class="h3">What an agreement can include</h3>
             <ul>
               <li>A recovery point and recovery time objective for each system, in business terms</li>
               <li>The backup schedule, retention period and where copies are held</li>
-              <li>A quarterly timed restore drill, with independent sign off</li>
+              <li>Timed restore drills at an agreed interval, with independent sign off</li>
               <li>A written rollback for every schema migration, and a named window</li>
               <li>A replication lag threshold and a rehearsed promotion procedure</li>
-              <li>Monthly capacity projection against provisioned storage</li>
+              <li>Capacity projections against provisioned storage</li>
             </ul>
           </div>
         </section>
@@ -155,7 +155,7 @@
         </section>
         <section id="references" class="rv">
           <h2 class="h2">References.</h2>
-          <p>Published guidance this page draws on. HaveStack does not claim authorship of the practice described; it claims to follow it.</p>
+          <p>Published guidance this page draws on. HaveStack does not claim authorship of the practice described.</p>
           <ol class="refs">
             <li><span>01</span><div><a href="https://www.cockroachlabs.com/glossary/distributed-db/rto-vs-rpo/" rel="noopener noreferrer" target="_blank">RTO and RPO in distributed databases</a>. Cockroach Labs.</div></li>
             <li><span>02</span><div><a href="https://www.veeam.com/blog/recovery-time-recovery-point-objectives.html" rel="noopener noreferrer" target="_blank">Recovery time and recovery point objectives: setting targets</a>. Veeam.</div></li>
@@ -194,13 +194,13 @@
       <div class="cta-band">
         <div class="cta-say">
           <h2 class="h2">Start with a meeting.</h2>
-          <p>Maintenance is available on systems HaveStack built and, after a written technical review, on systems it did not. A first meeting runs about forty minutes and establishes what is already in place.</p>
+          <p>Maintenance is available on systems HaveStack built and, after a written technical review, on systems it did not. A first meeting establishes what is already in place.</p>
         </div>
         <div class="cta-act">
           <ol class="cta-steps">
             <li>Submit the brief</li>
-            <li>Reply within two working days</li>
-            <li>Meeting scheduled</li>
+            <li>We reply by email</li>
+            <li>Introductory meeting</li>
           </ol>
           <a class="btn" href="request.html"><span class="btn-face">Request a meeting <span class="ar" aria-hidden="true">&#8599;</span></span></a>
         </div>
@@ -214,15 +214,15 @@
     <div class="foot-grid">
       <a class="foot-brand" href="index.html">
         <img src="assets/logo-mark-96.png" alt="" width="23" height="23" />
-        <span>HaveStack</span>
+        <span>HaveStack Technologies</span>
       </a>
       <a href="index.html#maintenance">Maintenance</a>
-      <a href="index.html#standards">Standards</a>
-      <a href="index.html#clients">Governance</a>
-      <a href="mailto:hello@havestack.tech">hello@havestack.tech</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:havestack@gmail.com">havestack@gmail.com</a>
     </div>
     <div class="foot-bar">
-      <p>HaveStack Technologies, in partnership with Amaze Consortium</p>
+      <p>HaveStack Technologies, an Amaze Consortium company</p>
       <p>Copyright 2026</p>
     </div>
   </div>

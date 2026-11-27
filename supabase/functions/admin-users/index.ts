@@ -89,8 +89,8 @@ Deno.serve(async (req) => {
 
   const looksLikeEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
   if (!looksLikeEmail) return json({ error: "That does not look like an address." }, 400);
-  if ((action === "create" || action === "set-password") && password.length < 8) {
-    return json({ error: "Use a password of at least eight characters." }, 400);
+  if ((action === "create" || action === "set-password") && password.length < 10) {
+    return json({ error: "Use a password of at least ten characters." }, 400);
   }
 
   // find any existing auth user for this address

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Request a meeting | HaveStack Technologies</title>
-<meta name="description" content="Submit a brief to HaveStack Technologies. A first meeting establishes what the organisation needs and whether HaveStack is the right practice for it." />
+<meta name="description" content="Submit a brief to HaveStack Technologies. A first meeting establishes what the organisation needs and whether HaveStack is the right fit for it." />
 <link rel="icon" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/favicon.png" />
 <meta name="color-scheme" content="dark" />
@@ -71,7 +71,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .head-in{max-width:1360px;margin:0 auto;padding-inline:var(--gut);height:66px;display:flex;align-items:center;gap:var(--space-3)}
 .brand{display:flex;align-items:center;gap:var(--space-2);margin-right:auto;padding:var(--space-1);border-radius:var(--r)}
 .brand img{width:23px;height:23px}
-.brand span{font-size:17px;font-weight:500;letter-spacing:-.03em}
+.brand span{font-size:17px;font-weight:500;letter-spacing:-.03em;white-space:nowrap}
+@media (max-width:480px){.brand span{font-size:15.5px}.back{font-size:0;gap:0}.back .ar{font-size:18px}}
 .brand:focus-visible,.back:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .back{display:inline-flex;align-items:center;gap:var(--space-2);font-size:14.5px;color:var(--ink-2);padding:var(--space-2) var(--space-2);border-radius:var(--r)}
 @media (hover:hover) and (pointer:fine){ .back:hover{color:var(--ink)} }
@@ -199,7 +200,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .lodged-top .ic{font-size:26px;color:var(--ok)}
 .lodged-top h2{margin:var(--space-4) 0 var(--space-2);font-size:clamp(22px,2.4vw,30px);font-weight:400;letter-spacing:-.025em}
 .lodged-top p{color:var(--ink-2);max-width:52ch;font-size:15.5px}
-.lodged-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.lodged-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .lodged-cell{padding:var(--space-4) var(--space-5);border-right:1px solid var(--line)}
 .lodged-cell:last-child{border-right:0}
 .lodged-cell dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
@@ -282,7 +283,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 <header class="head">
   <div class="head-in">
-    <a class="brand" href="index.html"><img src="assets/logo-mark-96.png" alt="" width="23" height="23" /><span>HaveStack</span></a>
+    <a class="brand" href="index.html"><img src="assets/logo-mark-96.png" alt="" width="23" height="23" /><span>HaveStack Technologies</span></a>
     <a class="back" href="index.html"><span class="ar" aria-hidden="true">&#8592;</span>Back to the site</a>
   </div>
 </header>
@@ -291,19 +292,18 @@ button,input,select,textarea{font:inherit;color:inherit}
   <aside class="rail">
     <span class="kicker">Engagement request</span>
     <h1>Submit a brief.</h1>
-    <p class="lede">A first meeting establishes what the organisation needs and whether HaveStack is the right practice for it. Cost is discussed once the scope is understood.</p>
+    <p class="lede">A first meeting establishes what the organisation needs and whether HaveStack is the right fit for it. Cost is discussed once the scope is understood.</p>
 
     <dl class="rail-meta">
       <div><dt>Addressed to</dt><dd>HaveStack Technologies</dd></div>
       <div><dt>Base</dt><dd>Dhaka, Bangladesh</dd></div>
-      <div><dt>Meeting length</dt><dd>About forty minutes</dd></div>
-      <div><dt>Reply</dt><dd>Two working days</dd></div>
+      <div><dt>Reply</dt><dd>By email</dd></div>
     </dl>
 
     <ul class="rail-steps">
       <li><span class="ar" aria-hidden="true">&#8594;</span>Complete the three parts</li>
       <li><span class="ar" aria-hidden="true">&#8594;</span>A reference is issued on submission</li>
-      <li><span class="ar" aria-hidden="true">&#8594;</span>The practice replies to arrange a time</li>
+      <li><span class="ar" aria-hidden="true">&#8594;</span>We reply by email to arrange a time</li>
     </ul>
   </aside>
 
@@ -318,7 +318,7 @@ button,input,select,textarea{font:inherit;color:inherit}
             <p class="err" id="e-org"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-warning-circle"/></svg><span>Enter the registered name of the organisation.</span></p>
           </div>
           <div class="f f-6" data-field="sector">
-            <label for="sector">Sector<span class="req" aria-hidden="true">*</span></label>
+            <label for="sector">Industry<span class="req" aria-hidden="true">*</span></label>
             <div class="ctrl">
               <select id="sector" aria-describedby="e-sector">
                 <option value="">Select</option><option>Government</option><option>Banking and NBFI</option>
@@ -327,12 +327,12 @@ button,input,select,textarea{font:inherit;color:inherit}
               </select>
               <svg class="ic caret" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg>
             </div>
-            <p class="err" id="e-sector"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-warning-circle"/></svg><span>Select a sector.</span></p>
+            <p class="err" id="e-sector"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-warning-circle"/></svg><span>Select an industry, or Other.</span></p>
           </div>
           <div class="f f-12">
             <div class="notice">
               <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-users-three"/></svg>
-              <p>HaveStack works with anyone who needs a system built properly. Business and institutional requests are scheduled first, because they arrive with a named owner, a defined scope and a budget.</p>
+              <p>HaveStack takes on projects in any industry. If yours is not listed, choose Other and describe it below.</p>
             </div>
           </div>
         </div>
@@ -418,7 +418,7 @@ button,input,select,textarea{font:inherit;color:inherit}
         <button class="btn" type="submit" id="submit"><span class="btn-face"><span id="submit-label">Submit the brief</span>
           <span class="spin" aria-hidden="true"></span>
           <span class="ar" aria-hidden="true">&#8599;</span></span></button>
-        <p>Details shared here are treated as confidential. A reference is issued on submission.</p>
+        <p>Details shared here are treated as confidential. A reference is issued on submission. By submitting, you agree to our <a href="terms.html" style="text-decoration:underline">Terms of Service</a> and <a href="privacy.html" style="text-decoration:underline">Privacy Policy</a>.</p>
       </div>
       <p class="err" id="e-send" style="margin-top:14px"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-warning-circle"/></svg><span></span></p>
       <p class="err" id="e-form" style="margin-top:14px"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-warning-circle"/></svg><span>Check the fields marked above and submit again.</span></p>
@@ -428,16 +428,15 @@ button,input,select,textarea{font:inherit;color:inherit}
       <div class="lodged-top">
         <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-seal-check"/></svg>
         <h2>The brief has been lodged.</h2>
-        <p>The request has been received and is queued for review. Keep the reference below; a reply is due by the date shown.</p>
+        <p>The request has been received and is queued for review. Keep the reference below; we will reply by email.</p>
       </div>
       <dl class="lodged-grid">
         <div class="lodged-cell"><dt>Reference</dt><dd id="ref">HS</dd></div>
         <div class="lodged-cell"><dt>Lodged</dt><dd id="stamp">&nbsp;</dd></div>
-        <div class="lodged-cell"><dt>Reply due</dt><dd id="due">&nbsp;</dd></div>
       </dl>
       <div class="lodged-foot">
         <a href="index.html"><span class="ar" aria-hidden="true">&#8592;</span> Back to the site</a>
-        <a href="mailto:hello@havestack.tech">hello@havestack.tech</a>
+        <a href="mailto:havestack@gmail.com">havestack@gmail.com</a>
       </div>
     </div>
   </main>
@@ -485,11 +484,6 @@ button,input,select,textarea{font:inherit;color:inherit}
   });
 
   function pad(n){ return n < 10 ? '0'+n : ''+n; }
-  function nextWorkingDays(d, n){
-    var out = new Date(d.getTime());
-    while (n > 0) { out.setDate(out.getDate()+1); var w = out.getDay(); if (w !== 0 && w !== 6) n--; }
-    return out;
-  }
   function human(d){
     var m = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     return d.getDate() + ' ' + m[d.getMonth()] + ' ' + d.getFullYear();
@@ -545,7 +539,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     var CFG = window.SITE_CONFIG || {};
     var SUPABASE_URL = CFG.supabaseUrl || '';
     var SUPABASE_KEY = CFG.supabaseKey || '';
-    var MAIL_TO = CFG.contactEmail || 'hello@havestack.tech';
+    var MAIL_TO = CFG.contactEmail || 'havestack@gmail.com';
     // A copy of this project with the config cleared has no backend to post to.
     // Rather than fail on a fetch to an empty URL, take the email path directly.
     var HAS_BACKEND = !!(SUPABASE_URL && SUPABASE_KEY);
@@ -601,7 +595,7 @@ button,input,select,textarea{font:inherit;color:inherit}
         + encodeURIComponent('Meeting request: ' + get('org') + ' [' + ref + ']')
         + '&body=' + encodeURIComponent(
             ['Reference: ' + ref, '',
-             'Organisation: ' + get('org'), 'Sector: ' + get('sector'), '',
+             'Organisation: ' + get('org'), 'Industry: ' + get('sector'), '',
              'Name: ' + get('name'), 'Role: ' + get('role'),
              'Work email: ' + get('email'), 'Named owner: ' + get('owner'), '',
              'System required: ' + get('system'), 'Intended start: ' + get('start'), '',
@@ -626,7 +620,6 @@ button,input,select,textarea{font:inherit;color:inherit}
       }
       document.getElementById('ref').textContent = ref;
       document.getElementById('stamp').textContent = human(now);
-      document.getElementById('due').textContent = human(nextWorkingDays(now, 2));
       lodged.setAttribute('data-show', 'true');
       form.style.display = 'none';
       submit.removeAttribute('data-busy');

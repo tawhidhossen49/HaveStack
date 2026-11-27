@@ -52,6 +52,10 @@
       types: PHOTO, minW: 1280, minH: 720, ratio: 16 / 9, tol: 0.10,
       say: "Landscape 16 by 9, at least 1280 by 720. It stands in for the film until it plays."
     },
+    join_photo: {
+      types: PHOTO, minW: 1200, minH: 600, ratio: 16 / 9, tol: 0.35,
+      say: "Landscape, about 16 by 9, at least 1200 across. Shown beside Join our team on the homepage, slightly graded so it sits in the dark page."
+    },
     products_floor: {
       types: PHOTO, minW: 1600, minH: 600, ratio: 8 / 3, tol: 0.55,
       say: "A wide landscape photograph, at least 1600 across. It runs along the bottom of the section as a band and is graded dark."
@@ -98,8 +102,11 @@
     { id: "hero", title: "Hero",
       note: "The film itself is not replaced from here. This is the frame shown before it plays.",
       slots: ["hero_poster"] },
-    { id: "capabilities", title: "Capabilities section",
-      note: "One banner for each practice area.",
+    { id: "process", title: "How we work",
+      note: "One photo behind each step card. It is shown dimmed and lights up when the card is hovered. Landscape, about 16 by 10.",
+      sections: ["about"] },
+    { id: "capabilities", title: "What we build",
+      note: "One photo for each service. It fills the large frame on computers and tops each card on phones and tablets. Landscape, about 4 by 3.",
       sections: ["services"] },
     { id: "maintenance", title: "Maintenance section",
       note: "The photograph beside the heading, and one for each row. A row's picture is also the " +
@@ -108,9 +115,9 @@
     { id: "products", title: "Products section",
       note: "The band along the bottom of the section.",
       slots: ["products_floor"] },
-    { id: "sectors", title: "Sectors section",
-      note: "One picture for each tile in the mosaic.",
-      sections: ["sectors"] },
+    { id: "join", title: "Join our team",
+      note: "The photo beside the careers block near the end of the homepage.",
+      slots: ["join_photo"] },
     { id: "marks", title: "Clients and partners",
       note: "Each mark keeps the height chosen for that organisation, so a replacement sits at the " +
             "same size as the one it replaced.",

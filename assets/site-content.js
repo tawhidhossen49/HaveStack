@@ -152,63 +152,59 @@
      of the site. */
   var KNOWN = {
     about: 1, services: 1, maintenance: 1, products: 1, work: 1,
-    partners: 1, sectors: 1, process: 1, standards: 1, clients: 1, book: 1
+    partners: 1, sectors: 1, clients: 1, faq: 1, book: 1
   };
 
   /* ---- one renderer per section -------------------------------------------- */
   var RENDER = {
+    /* how we work: a row's icon (i-step-meet, -par, -docs, -agree, -build)
+       picks the illustration; index.html copies it in on its next frame */
     about: function (items) {
-      repaint(document.querySelector("#about .cond-grid"), ".cond", items,
-        function (n, it) {
-          setIcon(n, it.icon);
+      repaint(document.querySelector("#about .flow-list"), ".step", items,
+        function (n, it, i) {
+          text(n, ".step-n", String(i + 1).padStart(2, "0"));
+          n.setAttribute("data-vis", String(it.icon || "").replace(/^i-step-/, ""));
+          n.classList.remove("on");
+          var slot = n.querySelector(".step-vis");
+          if (slot) { slot.textContent = ""; slot.removeAttribute("data-has"); slot.classList.remove("seen"); }
+          /* both layers of the card's photo; a row without one takes the
+             photo of the step in its position, so no two cards repeat */
+          var src = it.image || "assets/step-" + ["meet", "par", "docs", "agree", "build"][i % 5] + ".jpg";
+          Array.prototype.forEach.call(n.querySelectorAll(".step-photo img"), function (ph) {
+            ph.src = src; ph.removeAttribute("srcset");
+          });
           text(n, ".h3", it.title);
           text(n, "p", it.body);
         });
     },
 
+    /* what we build: a row per service, each with its own photo */
     services: function (items) {
-      var list = document.querySelector("#services .tablist");
-      var wrap = document.querySelector("#services .tabs");
-      if (!list || !wrap || !items.length) return;
+      repaint(document.querySelector("#services .svc-list"), ".svc", items,
+        function (n, it, i) {
+          n.setAttribute("data-shape", it.meta || "ai");
+          n.classList.remove("is-on");
+          text(n, ".svc-n", String(i + 1).padStart(2, "0"));
+          text(n, ".h3", it.title);
+          text(n, "p", it.body);
+          /* the row's photo; the stage on wide screens is built from these */
+          var pic = n.querySelector(".svc-pic img");
+          if (pic && it.image) { pic.src = it.image; pic.removeAttribute("srcset"); }
+          var tagbox = n.querySelector(".tags");
+          if (tagbox) {
+            tagbox.innerHTML = (it.bullets || []).map(function (b) {
+              return '<span class="tag">' + esc(b) + "</span>";
+            }).join("");
+          }
+        });
+    },
 
-      var tabTemplate = list.querySelector(".tab");
-      var panelTemplate = wrap.querySelector(".panel");
-      if (!tabTemplate || !panelTemplate) return;
-
-      var tabs = [], panels = [];
-      items.forEach(function (it, i) {
-        var key = it.item_key || ("cap" + i);
-        var t = tabTemplate.cloneNode(true);
-        t.id = "t-" + key;
-        t.setAttribute("aria-controls", "p-" + key);
-        t.setAttribute("data-cap", key);
-        t.setAttribute("aria-selected", i === 0 ? "true" : "false");
-        t.tabIndex = i === 0 ? 0 : -1;
-        t.textContent = it.meta || it.title;
-        tabs.push(t);
-
-        var p = panelTemplate.cloneNode(true);
-        p.id = "p-" + key;
-        p.setAttribute("aria-labelledby", "t-" + key);
-        p.hidden = i !== 0;
-        text(p, ".panel-body .h3", it.title);
-        text(p, ".panel-body p", it.body);
-        var img = p.querySelector(".panel-media img");
-        if (img && it.image) { img.src = it.image; img.removeAttribute("srcset"); }
-        var tagbox = p.querySelector(".tags");
-        if (tagbox) {
-          tagbox.innerHTML = (it.bullets || []).map(function (b) {
-            return '<span class="tag">' + esc(b) + "</span>";
-          }).join("");
-        }
-        p.classList.add("in");
-        panels.push(p);
+    faq: function (items) {
+      repaint(document.querySelector("#faq .faq"), ".qa", items, function (n, it) {
+        n.removeAttribute("open");
+        text(n, ".h3", it.title);
+        text(n, "p", it.body);
       });
-
-      Array.prototype.slice.call(list.querySelectorAll(".tab")).forEach(function (n) { n.remove(); });
-      tabs.forEach(function (n) { list.appendChild(n); });
-      Array.prototype.slice.call(wrap.querySelectorAll(".panel")).forEach(function (n) { n.remove(); });
-      panels.forEach(function (n) { wrap.appendChild(n); });
     },
 
     maintenance: function (items) {
@@ -232,92 +228,12 @@
       });
     },
 
+    /* the wall of businesses: one row per cell, and the visitor's own cell stays last */
     sectors: function (items) {
-      repaint(document.querySelector("#sectors .mosaic"), ".scard", items,
-        function (n, it) {
-          /* sc-a to sc-f are what place a tile in the mosaic, so the variant
-             travels with the row. Without it every tile would land in the
-             same cell. */
-          n.className = n.className.replace(/\bsc-[a-z]\b/g, "").trim();
-          if (it.meta) n.classList.add(it.meta);
-          text(n, ".h3", it.title);
-          text(n, "p", it.body);
-          var img = n.querySelector("img");
-          if (img && it.image) { img.src = it.image; img.removeAttribute("srcset"); }
-        });
-    },
-
-    process: function (items) {
-      repaint(document.querySelector("#process .stages"), ".stage", items,
-        function (n, it) {
-          setIcon(n, it.icon);
-          text(n, ".h3", it.title);
-          text(n, "p", it.body);
-          // meta is what the stage produces, shown beneath it
-          var out = n.querySelector(".stage-out b");
-          if (out && it.meta) out.textContent = it.meta;
-        });
-    },
-
-    standards: function (items) {
-      repaint(document.querySelector("#standards .std-grid"), ".std", items,
-        function (n, it, i) {
-          setIcon(n, it.icon);
-          var h = n.querySelector(".h3");
-          if (h) {
-            h.textContent = it.title;
-            // the group is labelled by its own heading, so the id has to
-            // follow the heading rather than the position it used to be in
-            h.id = "s-" + (i + 1);
-            n.setAttribute("aria-labelledby", h.id);
-          }
-          setList(n, ".std-list", it.bullets);
-        });
-    },
-
-    clients: function (items) {
-      var standing = items.filter(function (i) { return i.meta === "standing"; })[0];
-      if (standing) {
-        var say = document.querySelector("#clients .gov-say");
-        if (say) {
-          text(say, ".h3", standing.title);
-          var ps = say.querySelectorAll("p");
-          var paras = String(standing.body || "").split(/\n{2,}/);
-          if (ps.length && paras.length) {
-            // keep the first paragraph node and rebuild the rest from it
-            for (var i = ps.length - 1; i > 0; i--) ps[i].remove();
-            ps[0].textContent = paras[0];
-            for (var j = 1; j < paras.length; j++) {
-              var p = ps[0].cloneNode(false);
-              p.textContent = paras[j];
-              say.appendChild(p);
-            }
-          }
-        }
-      }
-
-      var orgs = items.filter(function (i) {
-        return i.meta !== "standing" && i.meta !== "fact" && i.item_key !== "fact";
-      });
-      var lin = document.querySelector("#clients .lin");
-      repaint(lin, ".lin-item", orgs, function (n, it) {
-        var role = String(it.meta || "").split("|")[0];
-        var self = /\|self$/.test(it.meta || "");
-        n.classList.toggle("is-self", self);
-        var b = n.querySelector("b"), s = n.querySelector("span:not(.lin-dot)");
-        if (b) b.textContent = it.title;
-        if (s) s.textContent = role;
-      });
-
-      var facts = items.filter(function (i) {
-        return i.meta === "fact" || i.item_key === "fact";
-      });
-      var dl = document.querySelector("#clients .gov-facts");
-      repaint(dl, ".gov-fact", facts, function (n, it) {
-        var dt = n.querySelector("dt"), dd = n.querySelector("dd");
-        if (dt) dt.textContent = it.title;
-        if (dd) dd.textContent = it.body;
-      });
+      var wall = document.querySelector("#sectors .any-wall");
+      repaint(wall, ".any-cell", items, function (n, it) { n.textContent = it.title; });
+      var yours = wall && wall.querySelector(".any-yours");
+      if (yours) wall.appendChild(yours.parentNode);
     }
   };
 
@@ -341,6 +257,14 @@
         });
       if (window.SITE_CONFIG) window.SITE_CONFIG.contactEmail = email;
     }
+
+    /* Join our team: the homepage words, and where every join link goes.
+       Only an https address is followed, so a mistyped setting can never
+       turn the button into a script or a dead link; join.html is the default. */
+    text(document, "#joinHead", map.join_home_heading);
+    text(document, "#joinText", map.join_home_text);
+    var join = map.join_mode === "link" && /^https:\/\/\S+$/.test(map.join_link || "") ? map.join_link : "";
+    if (join) each("a[data-join]", function (a) { a.href = join; a.target = "_blank"; a.rel = "noopener"; });
   }
 
   /* ---- pictures ------------------------------------------------------------
@@ -382,6 +306,7 @@
       });
     },
     hero_poster: function (url) { each("video[poster]", function (v) { v.poster = url; }); },
+    join_photo: function (url) { each(".join-media img", function (img) { img.src = url; img.removeAttribute("srcset"); }); },
     ops_systems:    cssPicture("--img-ops-systems"),
     ops_ai:         cssPicture("--img-ops-ai"),
     ops_data:       cssPicture("--img-ops-data"),
@@ -472,9 +397,10 @@
         try { RENDER[key](rows); }
         catch (e) { /* one broken section must not take the others down */ }
       });
+      if (window.HSFrame) window.HSFrame();   // re-light the service row and the step line
     });
 
-    get("site_settings?select=key,value").then(settings);
+    get("site_settings?select=key,value&key=in.(contact_email,join_mode,join_link,join_home_heading,join_home_text)").then(settings);
     get("site_images?select=slot,url").then(pictures);
     get("products?select=name,blurb,icon,link,state_label,sort&published=eq.true&order=sort")
       .then(products);

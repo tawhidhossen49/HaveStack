@@ -39,7 +39,9 @@ window.Admin = (function () {
       { href: "sections.html", label: "Page sections",        icon: I.layers },
       { href: "products.html", label: "Products",             icon: I.box },
       { href: "partners.html", label: "Clients and partners", icon: I.users },
-      { href: "media.html",    label: "Images",               icon: I.image }
+      { href: "media.html",    label: "Images",               icon: I.image },
+      { href: "join.html",     label: "Join our team",        icon: I.users },
+      { href: "legal.html",    label: "Legal pages",          icon: I.scales }
     ]},
     { group: "Practice", items: [
       { href: "settings.html", label: "Settings", icon: I.cog }

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Join our team | HaveStack Technologies</title>
+<meta name="description" content="Join HaveStack Technologies. Tell us who you are and what you want to work on." />
+<link rel="icon" href="assets/favicon.png" />
+<link rel="apple-touch-icon" href="assets/favicon.png" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0A0A0C" />
+<link rel="canonical" href="https://havestack.tech/join.html" />
+<link rel="stylesheet" href="assets/domain.css" />
+<style>
+  .mast::before{display:none}
+  .foot-grid a{font-size:14.5px}
+  /* the form, in the house style: square fields, one hairline, red only for focus and errors */
+  .apply{max-width:760px;padding-block:clamp(40px,5vw,72px) clamp(64px,7vw,104px)}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-5)}
+  .f-12{grid-column:1 / -1}
+  .f label{display:block;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:var(--space-2)}
+  .f .opt{color:var(--ink-3);font-weight:400}
+  .f input,.f select,.f textarea{
+    width:100%;background:var(--bg-2,#0F0F12);color:var(--ink);border:1px solid var(--line);border-radius:0;
+    padding:12px 14px;font:inherit;font-size:15.5px;transition:border-color .18s ease;
+  }
+  .f textarea{min-height:170px;resize:vertical;line-height:1.55}
+  .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--red)}
+  .f[data-bad] input,.f[data-bad] select,.f[data-bad] textarea{border-color:var(--red)}
+  .err{display:none;margin-top:var(--space-2);font-size:13px;color:#FF8792}
+  .f[data-bad] .err{display:block}
+  .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .send{display:flex;align-items:center;gap:var(--space-5);flex-wrap:wrap;margin-top:var(--space-7)}
+  .send p{font-size:13.5px;color:var(--ink-3);max-width:46ch}
+  .send a{text-decoration:underline}
+  .note{margin-top:var(--space-4);font-size:14px;color:#FF8792}
+  .done{display:none;border:1px solid var(--line);border-top:2px solid var(--red);padding:clamp(24px,3vw,40px)}
+  .done h2{font-size:clamp(24px,2.6vw,34px);font-weight:400;letter-spacing:-.025em}
+  .done p{margin-top:var(--space-3);color:var(--ink-2)}
+  [data-sent] .done{display:block}
+  [data-sent] form{display:none}
+  @media (max-width:640px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html">
+      <img src="assets/logo-mark-96.png" alt="" width="23" height="23" />
+      <span>HaveStack Technologies</span>
+    </a>
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a class="home" href="index.html">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <b aria-current="page">Join our team</b>
+    </nav>
+    <a class="btn" href="request.html"><span class="btn-face">Request a meeting <span class="ar" aria-hidden="true">&#8599;</span></span></a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="mast">
+    <div class="wrap">
+      <span class="kicker">Careers</span>
+      <h1 class="h1" id="jHead">Join our team.</h1>
+      <p class="lead" id="jIntro">HaveStack brings together people who want to build technology that lasts. Tell us who you are, what you do, and what you want to work on. We read every application.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="apply" id="apply">
+      <form id="form" novalidate>
+        <div class="grid">
+          <div class="f" data-field="name">
+            <label for="name">Your name</label>
+            <input id="name" type="text" autocomplete="name" maxlength="120" />
+            <p class="err">Enter your name.</p>
+          </div>
+          <div class="f" data-field="email">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="email" maxlength="200" />
+            <p class="err">Enter an email address we can reply to.</p>
+          </div>
+          <div class="f" data-field="phone">
+            <label for="phone">Phone <span class="opt">(optional)</span></label>
+            <input id="phone" type="tel" autocomplete="tel" maxlength="40" />
+          </div>
+          <div class="f" data-field="role">
+            <label for="role">The role you want</label>
+            <select id="role">
+              <option value="">Select</option>
+              <option>Software developer</option>
+              <option>UI and UX designer</option>
+              <option>Project manager</option>
+              <option>Sales and business development</option>
+              <option>Other</option>
+            </select>
+            <p class="err">Choose a role, or Other.</p>
+          </div>
+          <div class="f f-12" data-field="links">
+            <label for="links">Portfolio, CV or profile links <span class="opt">(optional)</span></label>
+            <input id="links" type="text" maxlength="1000" placeholder="GitHub, LinkedIn, a portfolio or a shared CV" />
+          </div>
+          <div class="f f-12" data-field="message">
+            <label for="message">About you</label>
+            <textarea id="message" maxlength="4000" placeholder="What you have built or worked on, what you are good at, and what you want to do with us."></textarea>
+            <p class="err">Tell us a little more, at least twenty characters.</p>
+          </div>
+        </div>
+        <div class="trap" aria-hidden="true"><label for="trap">Do not fill this in</label><input id="trap" type="text" tabindex="-1" autocomplete="off" /></div>
+        <div class="send">
+          <button class="btn" type="submit" id="submit"><span class="btn-face"><span id="submitLabel">Send application</span> <span class="ar" aria-hidden="true">&#8599;</span></span></button>
+          <p>By sending, you agree to our <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+        </div>
+        <p class="note" id="note" role="alert" hidden></p>
+      </form>
+      <div class="done" role="status" tabindex="-1" id="done">
+        <h2>Thank you. Your application is in.</h2>
+        <p>We read every application and will reply by email if there is a fit.</p>
+        <p><a class="tlink" href="index.html"><span class="ar" aria-hidden="true">&#8592;</span> Back to the site</a></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="foot-brand" href="index.html">
+        <img src="assets/logo-mark-96.png" alt="" width="23" height="23" />
+        <span>HaveStack Technologies</span>
+      </a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="mailto:havestack@gmail.com">havestack@gmail.com</a>
+    </div>
+    <div class="foot-bar">
+      <p>HaveStack Technologies, an Amaze Consortium company</p>
+      <p>Copyright 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site-config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var CFG = window.SITE_CONFIG || {};
+  var URL_ = CFG.supabaseUrl || '', KEY_ = CFG.supabaseKey || '';
+  var MAIL = CFG.contactEmail || 'havestack@gmail.com';
+  var H = { apikey: KEY_, Authorization: 'Bearer ' + KEY_ };
+  function $(id) { return document.getElementById(id); }
+
+  /* What the admin panel has set: the page words, the roles, and whether
+     this page is used at all or applicants go to an outside form instead. */
+  if (URL_ && KEY_) {
+    fetch(URL_ + '/rest/v1/site_settings?select=key,value&key=in.(join_mode,join_link,join_page_heading,join_page_intro,join_roles)',
+      { headers: H, cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        var m = {};
+        (rows || []).forEach(function (r) { m[r.key] = r.value; });
+        if (m.join_mode === 'link' && /^https:\/\/\S+$/.test(m.join_link || '')) { location.replace(m.join_link); return; }
+        if (m.join_page_heading) $('jHead').textContent = m.join_page_heading;
+        if (m.join_page_intro) $('jIntro').textContent = m.join_page_intro;
+        var roles = String(m.join_roles || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+        if (roles.length) {
+          if (roles.indexOf('Other') < 0) roles.push('Other');
+          var sel = $('role');
+          sel.innerHTML = '<option value="">Select</option>';
+          roles.forEach(function (r) { var o = document.createElement('option'); o.textContent = r; sel.appendChild(o); });
+        }
+      })
+      .catch(function () { /* the page keeps its defaults */ });
+  }
+
+  var form = $('form'), note = $('note'), submit = $('submit'), label = $('submitLabel');
+  function val(id) { return $(id).value.trim(); }
+  var RULES = {
+    name: function (v) { return v.length >= 2; },
+    email: function (v) { return /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v); },
+    role: function (v) { return v !== ''; },
+    message: function (v) { return v.length >= 20; }
+  };
+  function check() {
+    var ok = true, first = null;
+    Object.keys(RULES).forEach(function (k) {
+      var f = form.querySelector('[data-field="' + k + '"]'), good = RULES[k](val(k));
+      if (good) f.removeAttribute('data-bad'); else { f.setAttribute('data-bad', ''); ok = false; first = first || $(k); }
+    });
+    if (first) first.focus();
+    return ok;
+  }
+  function mailto() {
+    return 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Joining HaveStack: ' + val('name')) +
+      '&body=' + encodeURIComponent(['Name: ' + val('name'), 'Email: ' + val('email'), 'Phone: ' + val('phone'),
+        'Role: ' + val('role'), 'Links: ' + val('links'), '', val('message')].join('\r\n'));
+  }
+  function fail(msg) {
+    note.innerHTML = msg + ' <a href="' + mailto() + '" style="text-decoration:underline">Send it by email instead</a>. Nothing you typed has been lost.';
+    note.hidden = false;
+    submit.disabled = false; label.textContent = 'Send application';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    note.hidden = true;
+    if (!check()) return;
+    if (!URL_ || !KEY_) { fail('This copy of the site has no backend configured.'); return; }
+    submit.disabled = true; label.textContent = 'Sending';
+    fetch(URL_ + '/rest/v1/job_applications', {
+      method: 'POST',
+      headers: { apikey: KEY_, Authorization: 'Bearer ' + KEY_, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        full_name: val('name'), email: val('email'), phone: val('phone') || null, role: val('role'),
+        links: val('links') || null, message: val('message'), trap: $('trap').value || null
+      })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(String(r.status));
+      $('apply').setAttribute('data-sent', '');
+      $('done').focus();
+    }).catch(function () { fail('Your application could not be sent just now.'); });
+  });
+})();
+</script>
+</body>
+</html>

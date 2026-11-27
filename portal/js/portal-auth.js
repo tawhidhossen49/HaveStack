@@ -284,7 +284,7 @@ window.PortalAuth = (function () {
       '<main class="login"><div class="login-card">' +
         '<div class="login-brand">' +
           '<img src="../assets/logo-mark-96.png" alt="" width="26" height="26" />' +
-          "<h1>HaveStack Portal</h1>" +
+          "<h1>HaveStack Technologies Portal</h1>" +
         "</div>" +
         '<p class="lead">Sign in is not configured.</p>' +
         '<div class="notice" style="border-left-color:var(--line-3)"><p>' +

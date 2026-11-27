@@ -30,6 +30,11 @@
         .join('') + '</div>'
     }) +
     A.panel({
+      title: 'Products section',
+      note: 'Turns the Products section of the public page on or off. Nothing is deleted.',
+      body: '<div class="row-actions" id="prodSwitch"><span class="muted">Reading</span></div>'
+    }) +
+    A.panel({
       title: 'Latest requests',
       note: 'The five most recent briefs. Open the requests page to read one.',
       flush: true,
@@ -56,6 +61,29 @@
     count('products',      'products', 'On the public index');
     count('organisations', 'orgs',     'Across both registers');
     count('admins',        'admins',   'Can sign in here');
+
+    /* ---- products on or off ---------------------------------------------
+       The same switch as Hide and Show on Page sections, one click from here. */
+    var sw = document.getElementById('prodSwitch');
+    function paintSwitch(on) {
+      sw.innerHTML = '<span class="tag ' + (on ? 'tag-live">On the site' : 'tag-draft">Hidden') + '</span>' +
+        '<button class="btn btn-sm' + (on ? '' : ' btn-key') + '" type="button" id="prodToggle">' +
+        (on ? 'Turn off' : 'Turn on') + '</button>';
+      document.getElementById('prodToggle').addEventListener('click', function () {
+        this.disabled = true;
+        AdminAuth.client().from('site_sections').update({ visible: !on }).eq('key', 'products')
+          .then(function (r) {
+            if (r.error) { A.toast(r.error.message, true); paintSwitch(on); return; }
+            A.toast(on ? 'Products is hidden from the site.' : 'Products is back on the site.');
+            paintSwitch(!on);
+          });
+      });
+    }
+    AdminAuth.client().from('site_sections').select('visible').eq('key', 'products').maybeSingle()
+      .then(function (r) {
+        if (r.error || !r.data) { sw.innerHTML = A.failed(r.error ? r.error.message : 'The products row is missing.'); return; }
+        paintSwitch(r.data.visible);
+      });
 
     /* ---- the five most recent briefs ------------------------------------- */
     var latest = document.getElementById('latest');

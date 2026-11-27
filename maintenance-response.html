@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Response and reporting | Systems under management | HaveStack Technologies</title>
-<meta name="description" content="How HaveStack handles response and reporting: service level definitions, error budgets, blameless incident write ups, scheduled releases, the monthly report and quarterly access review." />
+<title>Response and reporting | Maintenance | HaveStack Technologies</title>
+<meta name="description" content="What response and reporting under a maintenance agreement can mean: service level definitions, error budgets, blameless incident write ups, scheduled releases, written reports and access reviews." />
 <link rel="icon" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/favicon.png" />
 <meta name="color-scheme" content="dark" />
@@ -12,8 +12,8 @@
 <link rel="canonical" href="https://havestack.tech/maintenance-response.html" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="HaveStack Technologies" />
-<meta property="og:title" content="Response and reporting | Systems under management" />
-<meta property="og:description" content="How HaveStack handles response and reporting: service level definitions, error budgets, blameless incident write ups, scheduled releases, the monthly report and quarterly access review." />
+<meta property="og:title" content="Response and reporting | Maintenance" />
+<meta property="og:description" content="What response and reporting under a maintenance agreement can mean: service level definitions, error budgets, blameless incident write ups, scheduled releases, written reports and access reviews." />
 <meta property="og:image" content="https://havestack.tech/assets/og-card.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="assets/domain.css" />
@@ -35,7 +35,7 @@
   <div class="wrap head-in">
     <a class="brand" href="index.html">
       <img src="assets/logo-mark-96.png" alt="" width="23" height="23" />
-      <span>HaveStack</span>
+      <span>HaveStack Technologies</span>
     </a>
     <nav class="crumb" aria-label="Breadcrumb">
       <a class="home" href="index.html">Home</a>
@@ -52,13 +52,13 @@
 
   <div class="mast">
     <div class="wrap">
-      <span class="kicker">Systems under management</span>
+      <span class="kicker">Maintenance</span>
       <h1 class="h1">What a response time actually promises.</h1>
-      <p class="lead">A service agreement is only as good as the definitions underneath it. This is what HaveStack means by a response time, what happens after an incident, how releases reach production, and what arrives in the client’s inbox at the end of each month.</p>
+      <p class="lead">A service agreement is only as good as the definitions underneath it. This page explains what a response time means, what can happen after an incident, how releases reach production, and what a written report can contain.</p>
       <dl class="facts">
         <div><dt>Applies to</dt><dd>Every system under a maintenance agreement</dd></div>
-        <div><dt>Cadence</dt><dd>Report each month, access review each quarter</dd></div>
-        <div><dt>Evidence</dt><dd>Incident record, release log, monthly report</dd></div>
+        <div><dt>Schedule</dt><dd>Agreed in writing for each project</dd></div>
+        <div><dt>Evidence</dt><dd>Set out in the maintenance agreement</dd></div>
       </dl>
     </div>
   </div>
@@ -72,10 +72,10 @@
             <li><a href="#definitions">Three words that are not interchangeable</a></li>
             <li><a href="#error-budget">The error budget, and what it is for</a></li>
             <li><a href="#incidents">Incidents are written up without indicting anyone</a></li>
-            <li><a href="#releases">Scheduled, never applied unannounced</a></li>
-            <li><a href="#report">A monthly report the client can file</a></li>
-            <li><a href="#access">Access reviewed each quarter</a></li>
-            <li><a href="#agreement">What goes into the agreement</a></li>
+            <li><a href="#releases">Releases scheduled and announced</a></li>
+            <li><a href="#report">A report the client can file</a></li>
+            <li><a href="#access">Access reviewed regularly</a></li>
+            <li><a href="#agreement">What an agreement can include</a></li>
             <li><a href="#terms">Terms used here</a></li>
             <li><a href="#references">References</a></li>
           </ul>
@@ -87,7 +87,7 @@
           <h2 class="h2">Three words that are not interchangeable.</h2>
           <p>Most disagreements about a service agreement are really disagreements about definitions, and three terms carry almost all of the weight.</p>
           <p>A service level indicator is a measurement: the proportion of requests served under a given latency, the proportion of successful writes, the availability of an endpoint. A service level objective is the target for that measurement, set internally. A service level agreement is the external commitment, with a stated consequence if it is missed.</p>
-          <p>The order matters. An agreement written before anyone has decided what is being measured commits the practice to a number it cannot verify and the client to a promise they cannot check.</p>
+          <p>The order matters. An agreement written before anyone has decided what is being measured commits the provider to a number it cannot verify and the client to a promise they cannot check.</p>
         </section>
 
         <section id="error-budget" class="rv">
@@ -100,7 +100,7 @@
           <h2 class="h2">Incidents are written up without indicting anyone.</h2>
           <p>A blameless write up identifies the contributing causes of an incident without attributing it to an individual, on the working assumption that everybody involved acted reasonably given the information they had at the time.</p>
           <p>This is not politeness. A process that assigns fault reliably produces incomplete accounts, because the people who know most about what happened have the strongest reason to say least. The organisation then loses the one thing an incident was good for.</p>
-          <p>Every incident on a HaveStack system produces a written record: what the client experienced, the timeline, the contributing causes, the correction made, and the change that reduces the chance of a repeat. The client gets it whether or not they asked.</p>
+          <p>Under a maintenance agreement, an incident can produce a written record: what the client experienced, the timeline, the contributing causes, the correction made, and the change that reduces the chance of a repeat.</p>
           <ul class="points">
             <li>What the user experienced, before what the system did</li>
             <li>A timeline with detection, response and resolution times</li>
@@ -112,34 +112,34 @@
         </section>
 
         <section id="releases" class="rv">
-          <h2 class="h2">Scheduled, never applied unannounced.</h2>
+          <h2 class="h2">Releases scheduled and announced.</h2>
           <p>The change failure rate is one of the four delivery metrics popularised by the DORA research programme: the proportion of releases that cause a degradation requiring remediation. It is a useful figure because it resists the intuition that shipping less often is safer. In practice the teams with the lowest failure rates are usually the ones releasing in small, frequent, reversible increments.</p>
-          <p>HaveStack releases into an agreed window, announces the window in advance, and keeps each release small enough to be reversed. A client should never discover a deployment by noticing that something moved.</p>
+          <p>The practice that follows is to release into an agreed window, announce the window in advance, and keep each release small enough to be reversed. A client should never discover a deployment by noticing that something moved.</p>
         </section>
 
         <section id="report" class="rv">
-          <h2 class="h2">A monthly report the client can file.</h2>
+          <h2 class="h2">A report the client can file.</h2>
           <p>The report exists so that somebody who was not in any of the conversations can understand the state of the system. It is written for a director or an auditor, not for an engineer, and it is a document rather than a dashboard link that will be dead in a year.</p>
           <p>It covers availability against the objective, incidents and their status, changes applied, capacity against provisioning, outstanding risks, and what is scheduled next. Where a target was missed, it says so and says why.</p>
         </section>
 
         <section id="access" class="rv">
-          <h2 class="h2">Access reviewed each quarter.</h2>
+          <h2 class="h2">Access reviewed regularly.</h2>
           <p>Access accumulates. People join a project, get what they need, and keep it after they move on. The risk is not usually malice, it is arithmetic: the set of credentials that can reach a production system grows monotonically unless somebody prunes it.</p>
-          <p>Every account and integration with access to a maintained system is reviewed quarterly against whether it is still required. Access is withdrawn on the working day someone leaves, rather than at the next review, and the review confirms it happened.</p>
+          <p>The control is a regular review of every account and integration with access to a maintained system, against whether it is still required, at an interval set in the agreement. Access should be withdrawn when someone leaves rather than at the next review, and the review confirms it happened.</p>
         </section>
         <section id="agreement" class="rv">
           <h2 class="h2">Written down, or it does not happen.</h2>
-          <p>Maintenance that is not written down is a favour, and a favour stops the moment somebody is busy. These are the clauses that make the practice above enforceable.</p>
+          <p>Maintenance that is not written down is a favour, and a favour stops the moment somebody is busy. These are the clauses an agreement can include. Which of them apply is agreed for each project.</p>
           <div class="pact">
-            <h3 class="h3">What goes into the agreement</h3>
+            <h3 class="h3">What an agreement can include</h3>
             <ul>
               <li>The indicators being measured, before any target is written</li>
               <li>Objectives per system, and the response times attached to each severity</li>
-              <li>A written incident record for every incident, sent to the client</li>
+              <li>A written incident record, sent to the client</li>
               <li>Named release windows, announced in advance</li>
-              <li>A monthly report covering availability, incidents, changes and risks</li>
-              <li>Quarterly access review, and withdrawal on the day someone leaves</li>
+              <li>Written reports covering availability, incidents, changes and risks</li>
+              <li>Regular access reviews, and withdrawal when someone leaves</li>
             </ul>
           </div>
         </section>
@@ -155,7 +155,7 @@
         </section>
         <section id="references" class="rv">
           <h2 class="h2">References.</h2>
-          <p>Published guidance this page draws on. HaveStack does not claim authorship of the practice described; it claims to follow it.</p>
+          <p>Published guidance this page draws on. HaveStack does not claim authorship of the practice described.</p>
           <ol class="refs">
             <li><span>01</span><div><a href="https://incident.io/hubs/dora/dora-metrics-change-failure-rate" rel="noopener noreferrer" target="_blank">Understanding the DORA change failure rate metric</a>. incident.io.</div></li>
             <li><span>02</span><div><a href="https://sreschool.com/blog/blameless-postmortem/" rel="noopener noreferrer" target="_blank">Blameless postmortems: meaning, architecture and measurement</a>. SRE School.</div></li>
@@ -194,13 +194,13 @@
       <div class="cta-band">
         <div class="cta-say">
           <h2 class="h2">Start with a meeting.</h2>
-          <p>Maintenance is available on systems HaveStack built and, after a written technical review, on systems it did not. A first meeting runs about forty minutes and establishes what is already in place.</p>
+          <p>Maintenance is available on systems HaveStack built and, after a written technical review, on systems it did not. A first meeting establishes what is already in place.</p>
         </div>
         <div class="cta-act">
           <ol class="cta-steps">
             <li>Submit the brief</li>
-            <li>Reply within two working days</li>
-            <li>Meeting scheduled</li>
+            <li>We reply by email</li>
+            <li>Introductory meeting</li>
           </ol>
           <a class="btn" href="request.html"><span class="btn-face">Request a meeting <span class="ar" aria-hidden="true">&#8599;</span></span></a>
         </div>
@@ -214,15 +214,15 @@
     <div class="foot-grid">
       <a class="foot-brand" href="index.html">
         <img src="assets/logo-mark-96.png" alt="" width="23" height="23" />
-        <span>HaveStack</span>
+        <span>HaveStack Technologies</span>
       </a>
       <a href="index.html#maintenance">Maintenance</a>
-      <a href="index.html#standards">Standards</a>
-      <a href="index.html#clients">Governance</a>
-      <a href="mailto:hello@havestack.tech">hello@havestack.tech</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:havestack@gmail.com">havestack@gmail.com</a>
     </div>
     <div class="foot-bar">
-      <p>HaveStack Technologies, in partnership with Amaze Consortium</p>
+      <p>HaveStack Technologies, an Amaze Consortium company</p>
       <p>Copyright 2026</p>
     </div>
   </div>

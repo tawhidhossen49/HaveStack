@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Backend and infrastructure | Systems under management | HaveStack Technologies</title>
-<meta name="description" content="How HaveStack maintains backend services and infrastructure: patching by exploitability, certificate and domain renewal, alerting to a named contact, capacity against measured load and log retention." />
+<title>Backend and infrastructure | Maintenance | HaveStack Technologies</title>
+<meta name="description" content="What maintaining backend services and infrastructure involves: patching by exploitability, certificate and domain renewal, alerting, capacity against measured load and log retention, and what an agreement can cover." />
 <link rel="icon" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/favicon.png" />
 <meta name="color-scheme" content="dark" />
@@ -12,8 +12,8 @@
 <link rel="canonical" href="https://havestack.tech/maintenance-backend.html" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="HaveStack Technologies" />
-<meta property="og:title" content="Backend and infrastructure | Systems under management" />
-<meta property="og:description" content="How HaveStack maintains backend services and infrastructure: patching by exploitability, certificate and domain renewal, alerting to a named contact, capacity against measured load and log retention." />
+<meta property="og:title" content="Backend and infrastructure | Maintenance" />
+<meta property="og:description" content="What maintaining backend services and infrastructure involves: patching by exploitability, certificate and domain renewal, alerting, capacity against measured load and log retention, and what an agreement can cover." />
 <meta property="og:image" content="https://havestack.tech/assets/og-card.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="assets/domain.css" />
@@ -35,7 +35,7 @@
   <div class="wrap head-in">
     <a class="brand" href="index.html">
       <img src="assets/logo-mark-96.png" alt="" width="23" height="23" />
-      <span>HaveStack</span>
+      <span>HaveStack Technologies</span>
     </a>
     <nav class="crumb" aria-label="Breadcrumb">
       <a class="home" href="index.html">Home</a>
@@ -52,13 +52,13 @@
 
   <div class="mast">
     <div class="wrap">
-      <span class="kicker">Systems under management</span>
+      <span class="kicker">Maintenance</span>
       <h1 class="h1">The work that is invisible until the day it is not.</h1>
       <p class="lead">Dependencies acquire vulnerabilities, certificates expire, load grows past what was provisioned and logs are discarded a week before somebody needs them. None of it announces itself. All of it is on a calendar if somebody keeps one.</p>
       <dl class="facts">
         <div><dt>Applies to</dt><dd>Application servers, data stores, networking and delivery</dd></div>
-        <div><dt>Cadence</dt><dd>Advisories weekly, capacity monthly, access quarterly</dd></div>
-        <div><dt>Evidence</dt><dd>Patch record, renewal calendar, alert history</dd></div>
+        <div><dt>Schedule</dt><dd>Agreed in writing for each project</dd></div>
+        <div><dt>Evidence</dt><dd>Set out in the maintenance agreement</dd></div>
       </dl>
     </div>
   </div>
@@ -74,7 +74,7 @@
             <li><a href="#alerting">Alerting to a named contact</a></li>
             <li><a href="#capacity">Capacity against measured load, not guessed load</a></li>
             <li><a href="#logs">Logs retained for the period the contract sets</a></li>
-            <li><a href="#agreement">What goes into the agreement</a></li>
+            <li><a href="#agreement">What an agreement can include</a></li>
             <li><a href="#terms">Terms used here</a></li>
             <li><a href="#references">References</a></li>
           </ul>
@@ -85,11 +85,11 @@
         <section id="patching" class="rv">
           <h2 class="h2">Patch by exploitability, not by score alone.</h2>
           <p>A modern application carries hundreds of transitive dependencies. Reviewing every advisory against every one of them by hand is not a plan, and treating the severity score as the sole ranking produces a queue nobody can finish: there are always more critical findings than there is time.</p>
-          <p>The prioritisation that works is risk based. A vulnerability that is known to be exploited in the wild outranks a theoretically severe one that is not, regardless of the score attached to it. The catalogue of known exploited vulnerabilities maintained by the United States Cybersecurity and Infrastructure Security Agency exists for exactly this purpose, and is a standing input to the weekly review.</p>
+          <p>The prioritisation that works is risk based. A vulnerability that is known to be exploited in the wild outranks a theoretically severe one that is not, regardless of the score attached to it. The catalogue of known exploited vulnerabilities maintained by the United States Cybersecurity and Infrastructure Security Agency exists for exactly this purpose, and is a useful standing input to a regular review.</p>
           <p>Exposure is the second axis. The same library carries a different risk in a service reachable from the public internet than in a batch job on an internal network. Both get patched; they do not get patched in the same week.</p>
           <ul class="points">
             <li>Composition analysis runs in the pipeline, not as an annual exercise</li>
-            <li>Advisories reviewed weekly against the dependency inventory</li>
+            <li>Advisories reviewed regularly against the dependency inventory</li>
             <li>Known exploited vulnerabilities take precedence over score alone</li>
             <li>Internet facing exposure raises priority</li>
             <li>A patch service level per severity, agreed in writing</li>
@@ -100,19 +100,19 @@
         <section id="certificates" class="rv">
           <h2 class="h2">Certificates and domains, renewed before expiry.</h2>
           <p>Certificate expiry is the purest example of avoidable downtime. The date is known at the moment of issue. The outage it causes is total, immediate and affects every user at once. It happens anyway, to large organisations, several times a year.</p>
-          <p>Automated renewal is the first control and monitoring is the second, because automation fails silently. Every certificate and every domain a HaveStack system depends on is on a renewal calendar with an alert well ahead of the date, and the alert goes to a person rather than a shared mailbox nobody owns.</p>
+          <p>Automated renewal is the first control and monitoring is the second, because automation fails silently. Under a maintenance agreement, every certificate and domain the system depends on goes on a renewal calendar with an alert well ahead of the date, and the alert goes to a person rather than a shared mailbox nobody owns.</p>
         </section>
 
         <section id="alerting" class="rv">
           <h2 class="h2">Alerting to a named contact.</h2>
           <p>A dashboard tells you something is wrong when you are looking at it. Most failures do not wait for office hours. The useful question about any monitoring setup is not what it measures but who it wakes.</p>
-          <p>Uptime and error rates are alerted to a named individual on the client side and to the practice, with a defined escalation if the first contact does not respond. Thresholds are set against agreed objectives rather than against whatever the tool defaults to, so that an alert means something is outside the commitment rather than merely unusual.</p>
+          <p>Under an agreement, uptime and error rates can be alerted to a named individual on the client side and to HaveStack where the agreement says so, with a defined escalation if the first contact does not respond. Thresholds are set against agreed objectives rather than against whatever the tool defaults to, so that an alert means something is outside the commitment rather than merely unusual.</p>
         </section>
 
         <section id="capacity" class="rv">
           <h2 class="h2">Capacity against measured load, not guessed load.</h2>
           <p>Provisioning decided at launch reflects what the team expected. Six months in there is real data: peak concurrency, request distribution, the shape of month end. Reviewing against measurement rather than against the original estimate is how a system stops being either fragile or wasteful.</p>
-          <p>Capacity is reviewed monthly against observed load, with headroom expressed as a multiple of measured peak rather than as a feeling. Public facing services carry a stated peak they have been proven against, and the proof is a load test, not an opinion.</p>
+          <p>Capacity is reviewed at an agreed interval against observed load, with headroom expressed as a multiple of measured peak rather than as a feeling. Where a public facing service needs a stated peak, the proof is a load test, not an opinion.</p>
         </section>
 
         <section id="logs" class="rv">
@@ -122,15 +122,15 @@
         </section>
         <section id="agreement" class="rv">
           <h2 class="h2">Written down, or it does not happen.</h2>
-          <p>Maintenance that is not written down is a favour, and a favour stops the moment somebody is busy. These are the clauses that make the practice above enforceable.</p>
+          <p>Maintenance that is not written down is a favour, and a favour stops the moment somebody is busy. These are the clauses an agreement can include. Which of them apply is agreed for each project.</p>
           <div class="pact">
-            <h3 class="h3">What goes into the agreement</h3>
+            <h3 class="h3">What an agreement can include</h3>
             <ul>
               <li>A dependency inventory and the tool that maintains it</li>
               <li>A patch service level per severity, with exploitability as an override</li>
               <li>A renewal calendar for every certificate and domain, with a named owner</li>
               <li>Alert thresholds tied to agreed objectives, and who they reach</li>
-              <li>Monthly capacity review against measured peak, with stated headroom</li>
+              <li>Capacity reviews against measured peak, with stated headroom</li>
               <li>Retention periods for application, access and audit logs</li>
             </ul>
           </div>
@@ -147,7 +147,7 @@
         </section>
         <section id="references" class="rv">
           <h2 class="h2">References.</h2>
-          <p>Published guidance this page draws on. HaveStack does not claim authorship of the practice described; it claims to follow it.</p>
+          <p>Published guidance this page draws on. HaveStack does not claim authorship of the practice described.</p>
           <ol class="refs">
             <li><span>01</span><div><a href="https://www.cisa.gov/news-events/directives/bod-22-01-reducing-significant-risk-known-exploited-vulnerabilities" rel="noopener noreferrer" target="_blank">Known Exploited Vulnerabilities catalogue and directives</a>. CISA.</div></li>
             <li><span>02</span><div><a href="https://www.paloaltonetworks.com/cyberpedia/patch-management" rel="noopener noreferrer" target="_blank">What is patch management: process, policy and benefits</a>. Palo Alto Networks.</div></li>
@@ -186,13 +186,13 @@
       <div class="cta-band">
         <div class="cta-say">
           <h2 class="h2">Start with a meeting.</h2>
-          <p>Maintenance is available on systems HaveStack built and, after a written technical review, on systems it did not. A first meeting runs about forty minutes and establishes what is already in place.</p>
+          <p>Maintenance is available on systems HaveStack built and, after a written technical review, on systems it did not. A first meeting establishes what is already in place.</p>
         </div>
         <div class="cta-act">
           <ol class="cta-steps">
             <li>Submit the brief</li>
-            <li>Reply within two working days</li>
-            <li>Meeting scheduled</li>
+            <li>We reply by email</li>
+            <li>Introductory meeting</li>
           </ol>
           <a class="btn" href="request.html"><span class="btn-face">Request a meeting <span class="ar" aria-hidden="true">&#8599;</span></span></a>
         </div>
@@ -206,15 +206,15 @@
     <div class="foot-grid">
       <a class="foot-brand" href="index.html">
         <img src="assets/logo-mark-96.png" alt="" width="23" height="23" />
-        <span>HaveStack</span>
+        <span>HaveStack Technologies</span>
       </a>
       <a href="index.html#maintenance">Maintenance</a>
-      <a href="index.html#standards">Standards</a>
-      <a href="index.html#clients">Governance</a>
-      <a href="mailto:hello@havestack.tech">hello@havestack.tech</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:havestack@gmail.com">havestack@gmail.com</a>
     </div>
     <div class="foot-bar">
-      <p>HaveStack Technologies, in partnership with Amaze Consortium</p>
+      <p>HaveStack Technologies, an Amaze Consortium company</p>
       <p>Copyright 2026</p>
     </div>
   </div>

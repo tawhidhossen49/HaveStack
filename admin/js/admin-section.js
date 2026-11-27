@@ -17,23 +17,25 @@
                  'i-gauge','i-cpu','i-hard-drives','i-brain','i-code','i-list','i-file-text',
                  'i-magnifying-glass','i-compass-tool','i-handshake','i-pulse','i-shield',
                  'i-lock-key','i-key','i-clock-counter-clockwise'];
+    /* the five drawings the How we work steps can carry */
+    var STEP_ART = ['i-step-meet','i-step-par','i-step-docs','i-step-agree','i-step-build'];
 
     /* Each section calls its rows something different and shows different
        parts of them. One description per section keeps the editor honest
        about what it is editing without needing a page each. */
     var SHAPE = {
-      about:       { fields: ['icon', 'title', 'body'] },
-      services:    { fields: ['meta', 'title', 'body', 'bullets', 'image'],
-                     labels: { meta: 'Tab label', bullets: 'Tags', image: 'Panel image' } },
+      about:       { fields: ['icon', 'title', 'body', 'image'], labels: { icon: 'Drawing', image: 'Photo' } },
+      services:    { fields: ['title', 'body', 'bullets', 'image'],
+                     labels: { bullets: 'Tags', image: 'Photo' } },
+      faq:         { fields: ['title', 'body'], labels: { title: 'Question', body: 'Answer' } },
       maintenance: { fields: ['icon', 'title', 'bullets', 'link'],
                      labels: { bullets: 'What is covered', link: 'Learn more page' } },
-      sectors:     { fields: ['title', 'body', 'image'] },
+      sectors:     { fields: ['title'], labels: { title: 'Business or industry' } },
       process:     { fields: ['icon', 'title', 'body', 'meta'],
                      labels: { meta: 'What this stage produces' } },
       standards:   { fields: ['icon', 'title', 'bullets'],
                      labels: { bullets: 'Commitments' } },
-      clients:     { fields: ['title', 'body', 'meta'],
-                     labels: { title: 'Name', body: 'Detail', meta: 'Role' } }
+      clients:     { fields: [] }
     };
 
     function shape() { return SHAPE[KEY] || { fields: ['icon', 'title', 'body'] }; }
@@ -48,8 +50,9 @@
       it = it || {};
       return shape().fields.map(function (f) {
         if (f === 'icon') {
-          return { name: 'icon', label: 'Icon', value: it.icon || ICONS[0],
-                   options: ICONS.map(function (i) {
+          var set = KEY === 'about' ? STEP_ART : ICONS;
+          return { name: 'icon', label: labelFor('icon'), value: it.icon || set[0],
+                   options: set.map(function (i) {
                      return { value: i, label: i.slice(2).replace(/-/g, ' ') }; }) };
         }
         if (f === 'bullets') {
