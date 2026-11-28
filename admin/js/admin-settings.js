@@ -134,11 +134,23 @@
           fields: [
             { name: 'email', label: 'Address', value: addr, readonly: true },
             { name: 'password', label: 'New password', type: 'password',
-              autocomplete: 'new-password', hint: 'At least ten characters.' }
-          ]
+              autocomplete: 'new-password', hint: 'At least ten characters.' },
+            { name: 'again', label: 'Repeat it', type: 'password',
+              autocomplete: 'new-password' }
+          ],
+          /* Asked for twice, and checked before the form closes. Nothing is
+             emailed here, so a password that went in wrong is not recoverable
+             by the person it belongs to: they simply cannot sign in, and if it
+             was your own account you have locked yourself out of the panel
+             that sets passwords. */
+          invalidField: 'password',
+          validate: function (v) {
+            if ((v.password || '').length < 10) return 'Use at least ten characters.';
+            if (v.password !== v.again) return 'Those two do not match.';
+            return null;
+          }
         }).then(function (v) {
           if (!v) return;
-          if ((v.password || '').length < 10) { A.toast('Use at least ten characters.', true); return; }
           pwBtn.disabled = true;
           callFn({ action: 'set-password', email: addr, password: v.password }).then(function (res) {
             pwBtn.disabled = false;
@@ -170,13 +182,21 @@
           { name: 'email', label: 'Email', type: 'email', autocomplete: 'off' },
           { name: 'full_name', label: 'Name', hint: 'Optional.' },
           { name: 'password', label: 'Password', type: 'password',
-            autocomplete: 'new-password', hint: 'At least ten characters. You choose it, so tell them what it is.' }
-        ]
+            autocomplete: 'new-password', hint: 'At least ten characters. You choose it, so tell them what it is.' },
+          { name: 'again', label: 'Repeat it', type: 'password',
+            autocomplete: 'new-password' }
+        ],
+        invalidField: 'password',
+        validate: function (v) {
+          var addr = (v.email || '').trim().toLowerCase();
+          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(addr)) return 'That does not look like an address.';
+          if ((v.password || '').length < 10) return 'Use a password of at least ten characters.';
+          if (v.password !== v.again) return 'Those two do not match.';
+          return null;
+        }
       }).then(function (v) {
         if (!v) return;
         var email = (v.email || '').trim().toLowerCase();
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { A.toast('That does not look like an address.', true); return; }
-        if ((v.password || '').length < 10) { A.toast('Use a password of at least ten characters.', true); return; }
         A.toast('Creating the account');
         callFn({ action: 'create', email: email, password: v.password, full_name: (v.full_name || '').trim() })
           .then(function (res) {
