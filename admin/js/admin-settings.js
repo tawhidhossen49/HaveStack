@@ -134,11 +134,11 @@
           fields: [
             { name: 'email', label: 'Address', value: addr, readonly: true },
             { name: 'password', label: 'New password', type: 'password',
-              autocomplete: 'new-password', hint: 'At least eight characters.' }
+              autocomplete: 'new-password', hint: 'At least ten characters.' }
           ]
         }).then(function (v) {
           if (!v) return;
-          if ((v.password || '').length < 8) { A.toast('Use at least eight characters.', true); return; }
+          if ((v.password || '').length < 10) { A.toast('Use at least ten characters.', true); return; }
           pwBtn.disabled = true;
           callFn({ action: 'set-password', email: addr, password: v.password }).then(function (res) {
             pwBtn.disabled = false;
@@ -170,13 +170,13 @@
           { name: 'email', label: 'Email', type: 'email', autocomplete: 'off' },
           { name: 'full_name', label: 'Name', hint: 'Optional.' },
           { name: 'password', label: 'Password', type: 'password',
-            autocomplete: 'new-password', hint: 'At least eight characters. You choose it, so tell them what it is.' }
+            autocomplete: 'new-password', hint: 'At least ten characters. You choose it, so tell them what it is.' }
         ]
       }).then(function (v) {
         if (!v) return;
         var email = (v.email || '').trim().toLowerCase();
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { A.toast('That does not look like an address.', true); return; }
-        if ((v.password || '').length < 8) { A.toast('Use a password of at least eight characters.', true); return; }
+        if ((v.password || '').length < 10) { A.toast('Use a password of at least ten characters.', true); return; }
         A.toast('Creating the account');
         callFn({ action: 'create', email: email, password: v.password, full_name: (v.full_name || '').trim() })
           .then(function (res) {

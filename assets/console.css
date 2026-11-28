@@ -207,6 +207,18 @@ table{border-collapse:collapse}
 .field input::placeholder,.field textarea::placeholder{color:var(--ink-3)}
 .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--ink-3)}
 .field input:focus-visible,.field textarea:focus-visible,.field select:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+/* The show/hide switch sits inside the field, so the input keeps its width
+   and the row keeps its height whichever state it is in. */
+.pw{position:relative;display:flex}
+.pw input{padding-right:44px}
+.pw-eye{
+  position:absolute;top:0;right:0;height:100%;width:40px;
+  display:flex;align-items:center;justify-content:center;
+  background:none;border:0;padding:0;color:var(--ink-3);cursor:pointer;
+  transition:color var(--t-2) var(--ease)
+}
+.pw-eye:hover{color:var(--ink)}
+.pw-eye:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .modal-err{
   margin:0 var(--space-5);padding:var(--space-3) var(--space-4);
   border:1px solid var(--red);border-left-width:3px;

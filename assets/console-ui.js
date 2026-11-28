@@ -321,6 +321,7 @@ window.ConsoleUI = (function () {
       });
       document.addEventListener("keydown", onKey);
       document.body.appendChild(back);
+      revealPasswords(back);
       document.body.style.overflow = "hidden";
       var first = back.querySelector("input:not([readonly]), textarea:not([readonly]), select:not([disabled])");
       if (first) first.focus();
@@ -408,10 +409,54 @@ window.ConsoleUI = (function () {
   }
 
 
+  /* ---------- reading back a password ----------
+     Hiding the characters is right for a password being recalled and wrong
+     for one being chosen: a typo in a password nobody can see is only found
+     at the next sign in, by which time the account is locked out of itself.
+     Every password field gets a switch, so the choice is the reader's. */
+  var EYE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" ' +
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" ' +
+    'stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M1.8 12S5.4 5.4 12 5.4 22.2 12 22.2 12 18.6 18.6 12 18.6 1.8 12 1.8 12Z"/>' +
+    '<circle cx="12" cy="12" r="3.2"/></svg>';
+  var EYE_OFF = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" ' +
+    'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" ' +
+    'stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M9.9 5.6A9.7 9.7 0 0 1 12 5.4c6.6 0 10.2 6.6 10.2 6.6a19.3 19.3 0 0 1-3.4 4.3"/>' +
+    '<path d="M6.3 7.8A18.9 18.9 0 0 0 1.8 12S5.4 18.6 12 18.6c1.5 0 2.9-.3 4.1-.9"/>' +
+    '<path d="M10 10a3.2 3.2 0 0 0 4.3 4.3"/><path d="m3 3 18 18"/></svg>';
+
+  function revealPasswords(root) {
+    var fields = (root || document).querySelectorAll('input[type="password"]');
+    Array.prototype.forEach.call(fields, function (input) {
+      var parent = input.parentNode;
+      if (!parent || parent.className === "pw") return;   // already carries one
+
+      var wrap = document.createElement("div");
+      wrap.className = "pw";
+      parent.insertBefore(wrap, input);
+      wrap.appendChild(input);
+
+      var btn = document.createElement("button");
+      btn.type = "button";               // never submits the form it sits in
+      btn.className = "pw-eye";
+      btn.innerHTML = EYE;
+      btn.setAttribute("aria-label", "Show the password");
+      btn.addEventListener("click", function () {
+        var hidden = input.type === "password";
+        input.type = hidden ? "text" : "password";
+        btn.innerHTML = hidden ? EYE_OFF : EYE;
+        btn.setAttribute("aria-label", hidden ? "Hide the password" : "Show the password");
+        input.focus();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
   return {
     I: I, svg: svg, escapeHtml: escapeHtml, initials: initials,
     Shell: Shell, toast: toast, modal: modal, makeData: makeData, failed: failed,
     panel: panel, empty: empty, notice: notice, table: table,
-    labelTables: labelTables
+    labelTables: labelTables, revealPasswords: revealPasswords
   };
 })();

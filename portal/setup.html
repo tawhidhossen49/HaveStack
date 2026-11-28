@@ -91,6 +91,7 @@
         '<button class="btn btn-key btn-block" type="submit" id="go1">Continue</button>' +
       "</form>" +
       '<p class="login-foot"><a href="login.html">Back to sign in</a></p>';
+    ConsoleUI.revealPasswords(slot);
 
     document.getElementById("f1").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -131,6 +132,7 @@
           '<input id="ppw2" type="password" autocomplete="new-password" /></div>' +
         '<button class="btn btn-key btn-block" type="submit" id="go2">Create the account</button>' +
       "</form>";
+    ConsoleUI.revealPasswords(slot);
 
     document.getElementById("f2").addEventListener("submit", function (e) {
       e.preventDefault();
