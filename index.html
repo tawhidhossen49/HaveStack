@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- A Supabase recovery link lands here instead of the panel whenever its
+     redirect address is not on the project's allowlist. Carry it onward with
+     its tokens rather than dropping someone on the home page. -->
+<script>
+if (/[#&]type=recovery/.test(location.hash)) location.replace("admin/login.html" + location.hash);
+</script>
+
 <title>HaveStack Technologies | Custom software, AI-native</title>
 <meta name="description" content="HaveStack Technologies builds websites and custom software for any business: websites and web apps, ERP, LMS, CRM, e-commerce, admin panels, business automation and AI-native systems. Dhaka, Bangladesh." />
 <link rel="icon" href="assets/favicon.png" />
