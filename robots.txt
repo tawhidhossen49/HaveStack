@@ -1,0 +1,12 @@
+# HaveStack Technologies
+#
+# The admin panel and the shareholder portal are deliberately not disallowed
+# here. Every page in both carries <meta name="robots" content="noindex">,
+# and a crawler has to be allowed to fetch a page before it can read that tag.
+# Blocking them here would hide the instruction that actually keeps them out
+# of the index. Neither is linked from any public page.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.havestack.com/sitemap.xml

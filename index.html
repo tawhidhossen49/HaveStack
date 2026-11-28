@@ -221,6 +221,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 .skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--ink);color:var(--bg);padding:var(--space-3) var(--space-4);font-size:15px;font-weight:500;border-radius:var(--r)}
 .skip:focus{left:var(--space-3);top:var(--space-3)}
+.skip:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
 /* ---- type ----------------------------------------------------------------
    Two ratios rather than one. The UI band (caption to lead) runs at 1.15, which
@@ -622,7 +623,9 @@ html.js .hero.lit .hero-copy > *:nth-child(3){transition-delay:.18s}
   .svc h3{font-size:clamp(20px,5vw,24px)}
   .svc .svc-more{grid-template-rows:1fr}
   .svx-dots{display:flex;justify-content:center;gap:var(--space-2);margin-top:var(--space-5)}
-  .svx-dots button{width:22px;height:22px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer}
+  /* 24px is the smallest a thumb is expected to hit. The dot inside stays 7px,
+     so this widens the target without changing what the eye sees. */
+  .svx-dots button{width:24px;height:24px;display:grid;place-items:center;background:none;border:0;padding:0;cursor:pointer}
   .svx-dots button::before{content:'';width:7px;height:7px;background:var(--line-3);transition:background var(--t-2) var(--ease),transform var(--t-3) var(--ease-out)}
   .svx-dots button[aria-current="true"]::before{background:var(--red);transform:scale(1.4)}
   .svx-dots button:focus-visible{outline:2px solid currentColor}
