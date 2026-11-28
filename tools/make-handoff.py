@@ -163,7 +163,7 @@ Before you deploy this as your own
    Change contactEmail to your own address. It is where briefs go when there
    is no database, and it is shown in the footer.
 
-2. Search for havestack.tech
+2. Search for www.havestack.com
    It appears in the canonical link, the social card tags and the structured
    data at the top of each page. Replace it with your own domain.
 
